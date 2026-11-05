@@ -1,0 +1,9 @@
+# Fold 5 scoring lock, written 2026-11-05T22:53:26Z (UTC), before any fold 5 checkpoint was scored
+# protocol_commit: eeaa5b9383f41f27fe22114a561bdafb9404728d
+# test manifest is git-ignored; its hash below is its only version control
+14c2e2b84f07c3aa3ebf917ea9c5469f0bb785f842eb62dea7d9695951fe30dd  PROTOCOL_FOLD5.md
+1b2e0760527e3eaf57fb090dca61391060bde71ac4581ca8861ab576c015ba75  splits/nextbrain_fold5.json
+794f88f7e6a8fc7cdafa1f93935c779c7f8716923c510bb6ee774be6313ba5a3  score_fold.py
+65f9a6b4e2f8f1a14d353fadfc6155401ef6edd5212662ff17b53b708b70a607  folds1-4_sha256.txt
+8a9ec7d71d0b624a75f782f54a998f84825df9e6bbca2a3e2c5ae2df749bd9bb  configs/nextbrain_fold5_he.json
+003211cb975d1917bfc7381e1cf47321dbb0bd06de49bce6068f8a03827e3e50  scripts/eval_nextbrain_test_fold.py
