@@ -1,0 +1,74 @@
+{
+ "metric": "L1",
+ "comparator": "gray_level_LUT",
+ "checkpoint": "final",
+ "folds": [
+  {
+   "fold": 5,
+   "donor": "EX9-19",
+   "population": "whole",
+   "identical_to_whole": false,
+   "label": "pre-registered secondary/supplement",
+   "reading": "lower L1 than the lookup in fold 5 (EX9-19)",
+   "n_slices": 1077,
+   "n_blocks": 48,
+   "mean_diff": -0.04107649772390792,
+   "wilcoxon_p_sensitivity_only": 2.0762619605447252e-133,
+   "cohens_dz": -1.1410975552021572,
+   "frac_slices_pix2pix_better": 0.8876508820798514,
+   "ci95_block_bootstrap": [
+    -0.04780486455991024,
+    -0.03352535782603352
+   ],
+   "ci_estimable": true
+  },
+  {
+   "fold": 5,
+   "donor": "EX9-19",
+   "population": "excluding_flagged",
+   "identical_to_whole": false,
+   "label": "pre-registered secondary/supplement",
+   "reading": "lower L1 than the lookup in fold 5 (EX9-19)",
+   "n_slices": 1043,
+   "n_blocks": 47,
+   "mean_diff": -0.04320266354232598,
+   "wilcoxon_p_sensitivity_only": 1.3779484360317454e-138,
+   "cohens_dz": -1.2631213290750904,
+   "frac_slices_pix2pix_better": 0.9117929050814957,
+   "ci95_block_bootstrap": [
+    -0.048960603586430416,
+    -0.037154556291124026
+   ],
+   "ci_estimable": true
+  }
+ ],
+ "skipped": {},
+ "pooled": {
+  "whole": {
+   "label": "exploratory / post hoc",
+   "note": "pooling needs K>=2 donors with the comparator arm; have 1",
+   "donor_table": [
+    {
+     "fold": 5,
+     "donor": "EX9-19",
+     "n_slices": 1077,
+     "n_blocks": 48,
+     "mean_diff": -0.04107649772390792
+    }
+   ]
+  },
+  "excluding_flagged": {
+   "label": "exploratory / post hoc",
+   "note": "pooling needs K>=2 donors with the comparator arm; have 1",
+   "donor_table": [
+    {
+     "fold": 5,
+     "donor": "EX9-19",
+     "n_slices": 1043,
+     "n_blocks": 47,
+     "mean_diff": -0.04320266354232598
+    }
+   ]
+  }
+ }
+}

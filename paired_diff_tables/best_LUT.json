@@ -1,0 +1,330 @@
+{
+ "metric": "L1",
+ "comparator": "gray_level_LUT",
+ "checkpoint": "best",
+ "folds": [
+  {
+   "fold": 1,
+   "donor": "P57-16",
+   "population": "whole",
+   "identical_to_whole": false,
+   "label": "exploratory / post hoc",
+   "reading": "no difference detected in fold 1 (P57-16)",
+   "n_slices": 1018,
+   "n_blocks": 44,
+   "mean_diff": -0.0008361016954560645,
+   "wilcoxon_p_sensitivity_only": 0.13679863554901436,
+   "cohens_dz": -0.02888982336577524,
+   "frac_slices_pix2pix_better": 0.5068762278978389,
+   "ci95_block_bootstrap": [
+    -0.0068663390165889975,
+    0.0050385204677499944
+   ],
+   "ci_estimable": true
+  },
+  {
+   "fold": 1,
+   "donor": "P57-16",
+   "population": "excluding_flagged",
+   "identical_to_whole": true,
+   "label": "exploratory / post hoc",
+   "reading": "no difference detected in fold 1 (P57-16)",
+   "n_slices": 1018,
+   "n_blocks": 44,
+   "mean_diff": -0.0008361016954560645,
+   "wilcoxon_p_sensitivity_only": 0.13679863554901436,
+   "cohens_dz": -0.02888982336577524,
+   "frac_slices_pix2pix_better": 0.5068762278978389,
+   "ci95_block_bootstrap": [
+    -0.0068663390165889975,
+    0.0050385204677499944
+   ],
+   "ci_estimable": true
+  },
+  {
+   "fold": 2,
+   "donor": "P41-16",
+   "population": "whole",
+   "identical_to_whole": false,
+   "label": "exploratory / post hoc",
+   "reading": "lower L1 than the lookup in fold 2 (P41-16)",
+   "n_slices": 938,
+   "n_blocks": 40,
+   "mean_diff": -0.011205830915110198,
+   "wilcoxon_p_sensitivity_only": 7.724018079453511e-46,
+   "cohens_dz": -0.3035133370919012,
+   "frac_slices_pix2pix_better": 0.7004264392324094,
+   "ci95_block_bootstrap": [
+    -0.017849207324687158,
+    -0.00475023858935275
+   ],
+   "ci_estimable": true
+  },
+  {
+   "fold": 2,
+   "donor": "P41-16",
+   "population": "excluding_flagged",
+   "identical_to_whole": true,
+   "label": "exploratory / post hoc",
+   "reading": "lower L1 than the lookup in fold 2 (P41-16)",
+   "n_slices": 938,
+   "n_blocks": 40,
+   "mean_diff": -0.011205830915110198,
+   "wilcoxon_p_sensitivity_only": 7.724018079453511e-46,
+   "cohens_dz": -0.3035133370919012,
+   "frac_slices_pix2pix_better": 0.7004264392324094,
+   "ci95_block_bootstrap": [
+    -0.017849207324687158,
+    -0.00475023858935275
+   ],
+   "ci_estimable": true
+  },
+  {
+   "fold": 3,
+   "donor": "P58-16",
+   "population": "whole",
+   "identical_to_whole": false,
+   "label": "exploratory / post hoc",
+   "reading": "higher L1 than the lookup in fold 3 (P58-16)",
+   "n_slices": 1045,
+   "n_blocks": 40,
+   "mean_diff": 0.014395139059809407,
+   "wilcoxon_p_sensitivity_only": 1.3492898230749494e-38,
+   "cohens_dz": 0.3709784565398488,
+   "frac_slices_pix2pix_better": 0.3473684210526316,
+   "ci95_block_bootstrap": [
+    0.00849987103684804,
+    0.019670360781527018
+   ],
+   "ci_estimable": true
+  },
+  {
+   "fold": 3,
+   "donor": "P58-16",
+   "population": "excluding_flagged",
+   "identical_to_whole": true,
+   "label": "exploratory / post hoc",
+   "reading": "higher L1 than the lookup in fold 3 (P58-16)",
+   "n_slices": 1045,
+   "n_blocks": 40,
+   "mean_diff": 0.014395139059809407,
+   "wilcoxon_p_sensitivity_only": 1.3492898230749494e-38,
+   "cohens_dz": 0.3709784565398488,
+   "frac_slices_pix2pix_better": 0.3473684210526316,
+   "ci95_block_bootstrap": [
+    0.00849987103684804,
+    0.019670360781527018
+   ],
+   "ci_estimable": true
+  },
+  {
+   "fold": 4,
+   "donor": "P85-18",
+   "population": "whole",
+   "identical_to_whole": false,
+   "label": "exploratory / post hoc",
+   "reading": "lower L1 than the lookup in fold 4 (P85-18)",
+   "n_slices": 994,
+   "n_blocks": 41,
+   "mean_diff": -0.010889787731811186,
+   "wilcoxon_p_sensitivity_only": 1.2359415115691811e-20,
+   "cohens_dz": -0.1922986228274003,
+   "frac_slices_pix2pix_better": 0.6227364185110664,
+   "ci95_block_bootstrap": [
+    -0.020767839619944363,
+    -0.0014880475184553157
+   ],
+   "ci_estimable": true
+  },
+  {
+   "fold": 4,
+   "donor": "P85-18",
+   "population": "excluding_flagged",
+   "identical_to_whole": false,
+   "label": "exploratory / post hoc",
+   "reading": "no difference detected in fold 4 (P85-18)",
+   "n_slices": 956,
+   "n_blocks": 40,
+   "mean_diff": -0.007287110329511143,
+   "wilcoxon_p_sensitivity_only": 5.71238295854543e-17,
+   "cohens_dz": -0.15347055518914784,
+   "frac_slices_pix2pix_better": 0.6161087866108786,
+   "ci95_block_bootstrap": [
+    -0.014314438963089024,
+    0.0005171568911279565
+   ],
+   "ci_estimable": true
+  },
+  {
+   "fold": 5,
+   "donor": "EX9-19",
+   "population": "whole",
+   "identical_to_whole": false,
+   "label": "confirmatory (PROTOCOL_FOLD5.md primary)",
+   "reading": "lower L1 than the lookup in fold 5 (EX9-19)",
+   "n_slices": 1077,
+   "n_blocks": 48,
+   "mean_diff": -0.054307273859737534,
+   "wilcoxon_p_sensitivity_only": 2.8729786241189456e-151,
+   "cohens_dz": -1.4819459268749617,
+   "frac_slices_pix2pix_better": 0.9405756731662024,
+   "ci95_block_bootstrap": [
+    -0.06154207044516845,
+    -0.04519114996750297
+   ],
+   "ci_estimable": true
+  },
+  {
+   "fold": 5,
+   "donor": "EX9-19",
+   "population": "excluding_flagged",
+   "identical_to_whole": false,
+   "label": "pre-registered secondary/supplement",
+   "reading": "lower L1 than the lookup in fold 5 (EX9-19)",
+   "n_slices": 1043,
+   "n_blocks": 47,
+   "mean_diff": -0.05762102999586044,
+   "wilcoxon_p_sensitivity_only": 9.546217440477748e-160,
+   "cohens_dz": -1.7951139335797153,
+   "frac_slices_pix2pix_better": 0.9712368168744008,
+   "ci95_block_bootstrap": [
+    -0.06270167005036777,
+    -0.05237257315789433
+   ],
+   "ci_estimable": true
+  }
+ ],
+ "skipped": {},
+ "pooled": {
+  "whole": {
+   "label": "exploratory / post hoc",
+   "K_donors": 5,
+   "folds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "mean_of_donor_means": -0.012568771028461115,
+   "slice_weighted_mean": -0.012940197862619175,
+   "donor_wilcoxon_p_sensitivity_only": 0.4375,
+   "donor_wilcoxon_min_attainable_p": 0.0625,
+   "cohens_dz_across_donors": -0.4919023083764261,
+   "donor_table": [
+    {
+     "fold": 1,
+     "donor": "P57-16",
+     "n_slices": 1018,
+     "n_blocks": 44,
+     "mean_diff": -0.0008361016954560645
+    },
+    {
+     "fold": 2,
+     "donor": "P41-16",
+     "n_slices": 938,
+     "n_blocks": 40,
+     "mean_diff": -0.011205830915110198
+    },
+    {
+     "fold": 3,
+     "donor": "P58-16",
+     "n_slices": 1045,
+     "n_blocks": 40,
+     "mean_diff": 0.014395139059809407
+    },
+    {
+     "fold": 4,
+     "donor": "P85-18",
+     "n_slices": 994,
+     "n_blocks": 41,
+     "mean_diff": -0.010889787731811186
+    },
+    {
+     "fold": 5,
+     "donor": "EX9-19",
+     "n_slices": 1077,
+     "n_blocks": 48,
+     "mean_diff": -0.054307273859737534
+    }
+   ],
+   "reading": "no difference detected in the 5 folds analysed (1, 2, 3, 4, 5)",
+   "caveat": "K=5: at most 3125 distinct donor resamples and the donor-level Wilcoxon cannot go below p=0.0625; it cannot reach 0.05",
+   "ci95_mean_of_donor_means": [
+    -0.03503177493648393,
+    0.00493799288228663
+   ],
+   "ci95_slice_weighted": [
+    -0.03622841731165638,
+    0.005418755573517591
+   ],
+   "n_resamples": 10000,
+   "seed": 12345
+  },
+  "excluding_flagged": {
+   "label": "exploratory / post hoc",
+   "K_donors": 5,
+   "folds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "mean_of_donor_means": -0.012510986775225687,
+   "slice_weighted_mean": -0.01267690247350838,
+   "donor_wilcoxon_p_sensitivity_only": 0.4375,
+   "donor_wilcoxon_min_attainable_p": 0.0625,
+   "cohens_dz_across_donors": -0.46272362438482606,
+   "donor_table": [
+    {
+     "fold": 1,
+     "donor": "P57-16",
+     "n_slices": 1018,
+     "n_blocks": 44,
+     "mean_diff": -0.0008361016954560645
+    },
+    {
+     "fold": 2,
+     "donor": "P41-16",
+     "n_slices": 938,
+     "n_blocks": 40,
+     "mean_diff": -0.011205830915110198
+    },
+    {
+     "fold": 3,
+     "donor": "P58-16",
+     "n_slices": 1045,
+     "n_blocks": 40,
+     "mean_diff": 0.014395139059809407
+    },
+    {
+     "fold": 4,
+     "donor": "P85-18",
+     "n_slices": 956,
+     "n_blocks": 40,
+     "mean_diff": -0.007287110329511143
+    },
+    {
+     "fold": 5,
+     "donor": "EX9-19",
+     "n_slices": 1043,
+     "n_blocks": 47,
+     "mean_diff": -0.05762102999586044
+    }
+   ],
+   "reading": "no difference detected in the 5 folds analysed (1, 2, 3, 4, 5)",
+   "caveat": "K=5: at most 3125 distinct donor resamples and the donor-level Wilcoxon cannot go below p=0.0625; it cannot reach 0.05",
+   "ci95_mean_of_donor_means": [
+    -0.036635232979738835,
+    0.005531032749342787
+   ],
+   "ci95_slice_weighted": [
+    -0.03733086061281025,
+    0.006020371879200701
+   ],
+   "n_resamples": 10000,
+   "seed": 12345
+  }
+ }
+}
