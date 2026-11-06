@@ -8,20 +8,20 @@ Wilcoxon p is a sensitivity check only (correlated slices; anti-conservative). F
 | fold | donor | n slices | n blocks | mean d | 95% CI (block bootstrap) | Wilcoxon p | dz | label | reading |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | P57-16 | 1018 | 44 | -0.0008 | [-0.0069, +0.0050] | 0.137 | -0.03 | exploratory / post hoc | no difference detected in fold 1 (P57-16) |
-| 2 | P41-16 | 938 | 40 | -0.0112 | [-0.0178, -0.0048] | 7.72e-46 | -0.30 | exploratory / post hoc | lower L1 than the lookup in fold 2 (P41-16) |
-| 3 | P58-16 | 1045 | 40 | +0.0144 | [+0.0085, +0.0197] | 1.35e-38 | 0.37 | exploratory / post hoc | higher L1 than the lookup in fold 3 (P58-16) |
-| 4 | P85-18 | 994 | 41 | -0.0109 | [-0.0208, -0.0015] | 1.24e-20 | -0.19 | exploratory / post hoc | lower L1 than the lookup in fold 4 (P85-18) |
-| 5 | EX9-19 | 1077 | 48 | -0.0543 | [-0.0615, -0.0452] | 2.87e-151 | -1.48 | confirmatory (PROTOCOL_FOLD5.md primary) | lower L1 than the lookup in fold 5 (EX9-19) |
+| 2 | P41-16 | 938 | 40 | -0.0112 | [-0.0178, -0.0048] | 7.72e-46 | -0.30 | exploratory / post hoc | lower L1 than the gray-level lookup in fold 2 (P41-16) |
+| 3 | P58-16 | 1045 | 40 | +0.0144 | [+0.0085, +0.0197] | 1.35e-38 | 0.37 | exploratory / post hoc | higher L1 than the gray-level lookup in fold 3 (P58-16) |
+| 4 | P85-18 | 994 | 41 | -0.0109 | [-0.0208, -0.0015] | 1.24e-20 | -0.19 | exploratory / post hoc | lower L1 than the gray-level lookup in fold 4 (P85-18) |
+| 5 | EX9-19 | 1077 | 48 | -0.0543 | [-0.0615, -0.0452] | 2.87e-151 | -1.48 | confirmatory (PROTOCOL_FOLD5.md primary) | lower L1 than the gray-level lookup in fold 5 (EX9-19) |
 
 ## Per fold, population: excluding flagged
 
 | fold | donor | n slices | n blocks | mean d | 95% CI (block bootstrap) | Wilcoxon p | dz | label | reading |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | P57-16 | 1018 | 44 | -0.0008 | [-0.0069, +0.0050] | 0.137 | -0.03 | exploratory / post hoc (same as whole: no flagged records) | no difference detected in fold 1 (P57-16) |
-| 2 | P41-16 | 938 | 40 | -0.0112 | [-0.0178, -0.0048] | 7.72e-46 | -0.30 | exploratory / post hoc (same as whole: no flagged records) | lower L1 than the lookup in fold 2 (P41-16) |
-| 3 | P58-16 | 1045 | 40 | +0.0144 | [+0.0085, +0.0197] | 1.35e-38 | 0.37 | exploratory / post hoc (same as whole: no flagged records) | higher L1 than the lookup in fold 3 (P58-16) |
+| 2 | P41-16 | 938 | 40 | -0.0112 | [-0.0178, -0.0048] | 7.72e-46 | -0.30 | exploratory / post hoc (same as whole: no flagged records) | lower L1 than the gray-level lookup in fold 2 (P41-16) |
+| 3 | P58-16 | 1045 | 40 | +0.0144 | [+0.0085, +0.0197] | 1.35e-38 | 0.37 | exploratory / post hoc (same as whole: no flagged records) | higher L1 than the gray-level lookup in fold 3 (P58-16) |
 | 4 | P85-18 | 956 | 40 | -0.0073 | [-0.0143, +0.0005] | 5.71e-17 | -0.15 | exploratory / post hoc | no difference detected in fold 4 (P85-18) |
-| 5 | EX9-19 | 1043 | 47 | -0.0576 | [-0.0627, -0.0524] | 9.55e-160 | -1.80 | pre-registered secondary/supplement | lower L1 than the lookup in fold 5 (EX9-19) |
+| 5 | EX9-19 | 1043 | 47 | -0.0576 | [-0.0627, -0.0524] | 9.55e-160 | -1.80 | pre-registered secondary/supplement | lower L1 than the gray-level lookup in fold 5 (EX9-19) |
 
 
 ## Pooled (cluster = donor), population: whole  [exploratory / post hoc]

@@ -59,7 +59,7 @@ def test_known_effect_is_detected_per_fold_and_pooled():
     res = pdf.analyze(rows, B=2000)
     for r in [x for x in res["folds"] if x["population"] == "whole"]:
         assert -0.034 < r["mean_diff"] < -0.026 and r["ci95_block_bootstrap"][1] < 0
-        assert r["reading"] == f"lower L1 than the lookup in fold {r['fold']} ({r['donor']})"
+        assert r["reading"] == f"lower L1 than the gray-level lookup in fold {r['fold']} ({r['donor']})"
         assert r["cohens_dz"] < -3 and r["wilcoxon_p_sensitivity_only"] < 1e-4 and r["n_slices"] == 30 and r["n_blocks"] == 6
         assert r["label"] == "exploratory / post hoc"
     p = res["pooled"]["whole"]; assert p["K_donors"] == 3 and p["ci95_mean_of_donor_means"][1] < 0 and "lower L1" in p["reading"] and p["label"] == "exploratory / post hoc"
@@ -176,3 +176,10 @@ def test_real_fold4_has_pix2pix_only_so_pairing_is_skipped():
     head, rows = sa.load_results(REAL / "outputs/nextbrain_fold4_he/results.json")
     assert head["n_test_flagged"] == 38 and {r["arm"] for r in rows} == {"pix2pix"} and sum(r["flagged"] for r in rows if r["metric"] == "L1") == 38
     assert "gray_level_LUT" in pdf.analyze(rows, B=100)["skipped"][4]
+
+
+def test_reading_wording_is_comparator_specific():
+    st = dict(ci_estimable=True, ci95_block_bootstrap=[-0.2, -0.1])
+    assert pdf.reading(st, "X", "L1", "mean_train_target") == "lower L1 than the mean-target baseline in X"
+    assert pdf.reading(st, "X", "L1", "gray_level_LUT") == "lower L1 than the gray-level lookup in X"
+    assert pdf.reading(dict(ci_estimable=True, ci95_block_bootstrap=[0.1, 0.2]), "X", "L1", "mean_train_target") == "higher L1 than the mean-target baseline in X"

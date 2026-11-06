@@ -8,8 +8,8 @@ Pooled: cluster = donor. Two-stage bootstrap (donors with replacement, then bloc
 (equal weight per donor); slice-weighted pooled mean also given. Donor-level table of per-fold means; Wilcoxon on donor means is reported with its minimum attainable p (2/2^K).
 Labels: fold 5, whole test, L1 vs gray_level_LUT, best-validation checkpoint = "confirmatory (PROTOCOL_FOLD5.md primary)"; other fold 5 rows = "pre-registered secondary/supplement";
 folds 1-4 and every pooled result = "exploratory / post hoc".
-Reading convention: CI wholly below zero -> "lower L1 than the lookup in that fold"; CI including zero -> "no difference detected"; never extended beyond the folds analysed.
-(CI wholly above zero -> "higher L1 than the lookup in that fold" is the symmetric wording added here; one-block folds -> "not estimable".)
+Reading convention: CI wholly below zero -> "lower L1 than the <comparator> in that fold" (<comparator> = gray-level lookup or mean-target baseline); CI including zero -> "no difference detected"; never extended beyond the folds analysed.
+(CI wholly above zero -> "higher L1 than the <comparator> in that fold" is the symmetric wording added here; one-block folds -> "not estimable".)
 usage: python paired_diff.py --results F1.json:BASE1.json --results F3.json:BASE3.json ... [--comparator gray_level_LUT] [--metric L1] [--checkpoint best] [--json out.json]
        python paired_diff.py --table long.csv"""
 import argparse, json, math
@@ -52,12 +52,15 @@ def summarize(d, blocks, metric="L1", B=B_DEFAULT, seed=SEED):
     return out
 
 
-def reading(stats, where, metric="L1"):
+COMP_NAME = {"gray_level_LUT": "gray-level lookup", "mean_train_target": "mean-target baseline"}
+
+
+def reading(stats, where, metric="L1", comparator="gray_level_LUT"):
     if not stats["ci_estimable"]: return f"CI not estimable (single block) in {where}; no reading"
     lo, hi = stats["ci95_block_bootstrap"]
-    below, above = ("lower", "higher")                      # the CI is on d = Pix2Pix minus lookup, so below zero always means a lower value of the metric
-    if hi < 0: return f"{below} {metric} than the lookup in {where}"
-    if lo > 0: return f"{above} {metric} than the lookup in {where}"
+    below, above = ("lower", "higher")                      # the CI is on d = Pix2Pix minus the comparator, so below zero always means a lower value of the metric
+    if hi < 0: return f"{below} {metric} than the {COMP_NAME[comparator]} in {where}"
+    if lo > 0: return f"{above} {metric} than the {COMP_NAME[comparator]} in {where}"
     return f"no difference detected in {where}"
 
 
@@ -108,7 +111,7 @@ def analyze(rows, metric="L1", comparator="gray_level_LUT", checkpoint="best", B
             keep = np.ones(len(p["d"]), bool) if pop == "whole" else ~p["flagged"]
             blocks = [b for b, k in zip(p["blocks"], keep) if k]; st = summarize(p["d"][keep], blocks, metric, B, seed)
             donor = p["donors"][0]; ident = pop == "excluding_flagged" and not p["flagged"].any()
-            res["folds"].append(dict(fold=f, donor=donor, population=pop, identical_to_whole=bool(ident), label=label(f, pop, metric, comparator, checkpoint), reading=reading(st, f"fold {f} ({donor})", metric), **st))
+            res["folds"].append(dict(fold=f, donor=donor, population=pop, identical_to_whole=bool(ident), label=label(f, pop, metric, comparator, checkpoint), reading=reading(st, f"fold {f} ({donor})", metric, comparator), **st))
     for pop in ("whole", "excluding_flagged"):
         per_donor, table = {}, []
         for f, p in usable.items():
@@ -122,7 +125,7 @@ def analyze(rows, metric="L1", comparator="gray_level_LUT", checkpoint="best", B
         lo, hi = ci["ci95_mean_of_donor_means"]; slice_w = float(np.concatenate([v[0] for v in per_donor.values()]).mean())
         res["pooled"][pop] = dict(label=label("pooled", pop, metric, comparator, checkpoint), K_donors=K, folds=[t["fold"] for t in table], mean_of_donor_means=float(means.mean()), slice_weighted_mean=slice_w,
                                   donor_wilcoxon_p_sensitivity_only=wilcoxon_p(means), donor_wilcoxon_min_attainable_p=2.0 / 2 ** K, cohens_dz_across_donors=cohens_dz(means), donor_table=table,
-                                  reading=reading(dict(ci_estimable=True, ci95_block_bootstrap=[lo, hi]), f"the {K} folds analysed ({', '.join(str(t['fold']) for t in table)})", metric),
+                                  reading=reading(dict(ci_estimable=True, ci95_block_bootstrap=[lo, hi]), f"the {K} folds analysed ({', '.join(str(t['fold']) for t in table)})", metric, comparator),
                                   caveat=(f"K={K}: at most {K ** K} distinct donor resamples and the donor-level Wilcoxon cannot go below p={2.0 / 2 ** K:.4f}" + ("; it cannot reach 0.05" if 2.0 / 2 ** K >= 0.05 else "")), **ci)
     return res
 
