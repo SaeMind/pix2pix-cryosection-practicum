@@ -187,3 +187,26 @@ def test_checklist_fails_before_fold5_scoring(tmp_path):
 def test_checklist_detects_tampered_manifest_entry(tmp_path):
     complete_tree(tmp_path); git(tmp_path, "tag", "t1"); (tmp_path / "configs/c.json").write_text('{"changed": 1}')
     rows = cc.check(tmp_path, tmp_path / "MANIFEST_SHA256.txt"); assert not next(r for r in rows if r[0].startswith("sha256 manifest"))[2]
+
+
+# ------------------------------------------------------------------ P8b regressions
+def test_last_epoch_takes_only_the_epoch_field(tmp_path):
+    p = tmp_path / "h.csv"; p.write_text("epoch,lr,G,D,train_L1,val_L1,seconds,best\n1,x,x,x,x,NOT_A_NUMBER,300,1\n2,x,x,x,x,\"quoted,comma\",301,0\n\n37,x,x,x,x,SECRET,299,0\n")
+    assert cc.last_epoch(p) == 37                      # metric fields are never parsed (they are not numeric here), only epoch is
+
+
+def test_checklist_closeout_dir_inside_and_outside_root(tmp_path):
+    root = tmp_path / "r"; root.mkdir(); make_tree(root); ct.main(["--root", str(root), "--out-dir", str(root / "outputs/closeout_dryrun")])
+    git(root, "init", "-q"); rows = cc.check(root, root / "MANIFEST_SHA256.txt", root / "outputs/closeout_dryrun"); t = next(r for r in rows if r[0] == "consolidated results table")
+    assert t[1][0] == "outputs/closeout_dryrun/results_consolidated.csv" and "PENDING" in t[3] and not t[2]
+    ext = tmp_path / "elsewhere"; ct.main(["--root", str(root), "--out-dir", str(ext)])
+    rows = cc.check(root, root / "MANIFEST_SHA256.txt", ext); t = next(r for r in rows if r[0] == "consolidated results table"); assert t[1][0] == str(ext / "results_consolidated.csv")   # no relative_to crash
+    assert cc.main(["--root", str(root), "--closeout-dir", str(ext)]) == 1
+
+
+def test_scorer_names_match_closeout_assumptions():
+    src = (REAL / "score_fold.py").read_text()                                   # locked scorer text (read only): names the close-out scripts rely on
+    assert 'f"score_{a.checkpoint}.json"' in src and 'f".scored_{checkpoint}"' in src and '"runs/fold5/TRAINING_DONE"' in src
+    assert 'CKPT = {"best": "ckpt_best.pt", "final": "ckpt_final_ep100.pt"}' in src
+    man = (REAL / "closeout_manifest.sh").read_text()
+    for needle in ("outputs/nextbrain_fold5_he/score_best.json", "outputs/nextbrain_fold5_he/score_final.json", "outputs/nextbrain_fold*_he/ckpt_*.pt"): assert needle in man

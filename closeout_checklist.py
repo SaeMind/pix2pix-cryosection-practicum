@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """closeout_checklist.py: milestone checklist with evidence paths and PASS/FAIL per row. Unlocked tooling; exit code 1 if any row FAILs.
-usage: python closeout_checklist.py [--root .] [--manifest MANIFEST_SHA256.txt] [--out PATH.md]
+usage: python closeout_checklist.py [--root .] [--manifest MANIFEST_SHA256.txt] [--closeout-dir DIR] [--out PATH.md]
 
 Rows: (1) 5 folds trained to epoch 100; (2) fold 5 scored once per checkpoint (best and final); (3) consolidated table complete (no PENDING);
 (4) figure png + pdf; (5) sha256 manifest present, no MISSING entry for a required item (results, fold 5 scores, locks, table, figure, pip freeze), every entry re-verifies; (6) a git tag points at HEAD.
@@ -12,7 +12,9 @@ from pathlib import Path
 def last_epoch(path):
     ep = None
     with open(path, newline="") as f:
-        for r in csv.DictReader(f): ep = int(r["epoch"])        # only the epoch column is used
+        rd = csv.reader(f); i = next(rd).index("epoch")           # positional: only the epoch field of each row is taken; no other column is parsed, kept or printed
+        for row in rd:
+            if row: ep = int(row[i])
     return ep
 
 
@@ -22,7 +24,8 @@ REQUIRED = ("results.json", "score_best.json", "score_final.json", "LOCK_HASHES.
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
-def check(root, manifest):
+def check(root, manifest, cdir=None):
+    cdir = Path(cdir).resolve() if cdir else root / "outputs/closeout"; rel = lambda p: str(p.relative_to(root)) if p.is_relative_to(root) else str(p)
     rows = []
     # 1. folds trained to epoch 100
     det, ev, ok = [], [], True
@@ -37,15 +40,15 @@ def check(root, manifest):
         good = j.exists() and s.exists(); ok &= good; det.append(f"{ck}: score file {'yes' if j.exists() else 'NO'}, once-only sentinel {'yes' if s.exists() else 'NO'}")
     rows.append(("fold 5 scored once per checkpoint (best, final)", ev, ok, "; ".join(det)))
     # 3. consolidated table
-    csvp = root / "outputs/closeout/results_consolidated.csv"; mdp = root / "outputs/closeout/results_consolidated.md"
+    csvp = cdir / "results_consolidated.csv"; mdp = cdir / "results_consolidated.md"
     if csvp.exists() and mdp.exists():
         with open(csvp, newline="") as f: sts = [r["status"] for r in csv.DictReader(f)]
         npend = sum(s == "PENDING" for s in sts); ok = npend == 0 and len(sts) > 0; det = f"{len(sts)} rows, {npend} PENDING, {sum(s == 'CONFIRMATORY' for s in sts)} CONFIRMATORY"
     else: ok, det = False, "table files missing"
-    rows.append(("consolidated results table", [str(csvp.relative_to(root)), str(mdp.relative_to(root))], ok, det))
+    rows.append(("consolidated results table", [rel(csvp), rel(mdp)], ok, det))
     # 4. figure
-    fp = [root / "outputs/closeout/val_curves_5folds.png", root / "outputs/closeout/val_curves_5folds.pdf"]
-    ok = all(p.exists() and p.stat().st_size > 0 for p in fp); rows.append(("validation-curve figure (png + pdf)", [str(p.relative_to(root)) for p in fp], ok, "present" if ok else "missing or empty"))
+    fp = [cdir / "val_curves_5folds.png", cdir / "val_curves_5folds.pdf"]
+    ok = all(p.exists() and p.stat().st_size > 0 for p in fp); rows.append(("validation-curve figure (png + pdf)", [rel(p) for p in fp], ok, "present" if ok else "missing or empty"))
     # 5. manifest
     if manifest.exists():
         ents = [(m.group(1), m.group(2)) for l in manifest.read_text().splitlines() if (m := re.match(r"^([0-9a-f]{64})  (.+)$", l))]
@@ -67,8 +70,8 @@ def render(rows):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0]); ap.add_argument("--root", default="."); ap.add_argument("--manifest"); ap.add_argument("--out"); a = ap.parse_args(argv)
-    root = Path(a.root).resolve(); manifest = Path(a.manifest).resolve() if a.manifest else root / "MANIFEST_SHA256.txt"; rows = check(root, manifest); text = render(rows); print(text)
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0]); ap.add_argument("--root", default="."); ap.add_argument("--manifest"); ap.add_argument("--out"); ap.add_argument("--closeout-dir", help="where the table and figure are (default <root>/outputs/closeout)"); a = ap.parse_args(argv)
+    root = Path(a.root).resolve(); manifest = Path(a.manifest).resolve() if a.manifest else root / "MANIFEST_SHA256.txt"; rows = check(root, manifest, a.closeout_dir); text = render(rows); print(text)
     if a.out: Path(a.out).write_text(text + "\n")
     return 0 if all(ok for _, _, ok, _ in rows) else 1
 
