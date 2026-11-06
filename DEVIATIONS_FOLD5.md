@@ -13,3 +13,7 @@ The P4b task said to start the baseline recompute for folds 1, 2, 4 when runs/fo
 ## 2026-11-05 — Fold 5 split manifest force-added
 
 splits/nextbrain_fold5.json was force-added in commit 2d18c43 (hash already locked, unchanged). The header comment in LOCK_HASHES.txt saying the manifest is git-ignored is now stale; the locked file was not edited.
+
+## 2026-11-06 — Force-adds of the fold 5 split manifest and score files
+
+splits/nextbrain_fold5.json (commit 2d18c43) and outputs/nextbrain_fold5_he/score_best.json and score_final.json (commit e9b0fb3) were force-added with git add -f because splits/ and outputs/ are git-ignored. The splits hash was already locked. The LOCK_HASHES.txt header comment saying the manifest is git-ignored is stale; the locked file was not edited.
