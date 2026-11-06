@@ -153,6 +153,12 @@ def test_manifest_partial_tree(tmp_path):
 def git(root, *a): return subprocess.run(["git", "-C", str(root), *a], capture_output=True, text=True, env={"PATH": "/usr/bin:/bin:/usr/local/bin", "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t", "HOME": str(root)})
 
 
+MSG = "close-out. Source branch: nextbrain-fold3-oct30. Not merged to master."
+
+
+def atag(root, name, msg=MSG): git(root, "tag", "-a", name, "-m", msg)
+
+
 def complete_tree(root):
     rnd = random.Random(2); make_tree(root, fold5=True)
     for k in range(1, 6):
@@ -167,7 +173,7 @@ def complete_tree(root):
 
 
 def test_checklist_all_pass(tmp_path):
-    complete_tree(tmp_path); git(tmp_path, "tag", "closeout-test")
+    complete_tree(tmp_path); atag(tmp_path, "closeout-test")
     rows = cc.check(tmp_path, tmp_path / "MANIFEST_SHA256.txt")
     assert [r[0] for r in rows if not r[2]] == [], cc.render(rows)
     assert all(r[1] for r in rows)                                    # every row carries evidence paths
@@ -185,7 +191,7 @@ def test_checklist_fails_before_fold5_scoring(tmp_path):
 
 
 def test_checklist_detects_tampered_manifest_entry(tmp_path):
-    complete_tree(tmp_path); git(tmp_path, "tag", "t1"); (tmp_path / "configs/c.json").write_text('{"changed": 1}')
+    complete_tree(tmp_path); atag(tmp_path, "t1"); (tmp_path / "configs/c.json").write_text('{"changed": 1}')
     rows = cc.check(tmp_path, tmp_path / "MANIFEST_SHA256.txt"); assert not next(r for r in rows if r[0].startswith("sha256 manifest"))[2]
 
 
@@ -210,3 +216,21 @@ def test_scorer_names_match_closeout_assumptions():
     assert 'CKPT = {"best": "ckpt_best.pt", "final": "ckpt_final_ep100.pt"}' in src
     man = (REAL / "closeout_manifest.sh").read_text()
     for needle in ("outputs/nextbrain_fold5_he/score_best.json", "outputs/nextbrain_fold5_he/score_final.json", "outputs/nextbrain_fold*_he/ckpt_*.pt"): assert needle in man
+
+
+# ------------------------------------------------------------------ P8c: row 6 relaxed to "annotated tag, message ok, ancestor-or-equal of HEAD"
+def row6(root): return cc.check(root, root / "MANIFEST_SHA256.txt")[-1]
+
+
+def test_row6_passes_when_tag_is_ancestor_of_head(tmp_path):
+    complete_tree(tmp_path); atag(tmp_path, "v1"); assert row6(tmp_path)[2]                       # tag == HEAD
+    (tmp_path / "later.txt").write_text("x"); git(tmp_path, "add", "later.txt"); git(tmp_path, "commit", "-q", "-m", "later")
+    assert row6(tmp_path)[2] and "v1 ->" in row6(tmp_path)[3]                                    # tag one commit behind HEAD
+
+
+def test_row6_fails_for_lightweight_tag_wrong_message_or_non_ancestor(tmp_path):
+    complete_tree(tmp_path); git(tmp_path, "tag", "light"); r = row6(tmp_path); assert not r[2] and "lightweight" in r[3]
+    git(tmp_path, "tag", "-d", "light"); atag(tmp_path, "nomsg", "close-out. Source branch: nextbrain-fold3-oct30."); assert not row6(tmp_path)[2]        # lacks 'not merged to master'
+    git(tmp_path, "tag", "-d", "nomsg"); atag(tmp_path, "nobranch", "Not merged to master."); assert not row6(tmp_path)[2]                                 # lacks the branch name
+    git(tmp_path, "tag", "-d", "nobranch"); git(tmp_path, "checkout", "-q", "-b", "side"); (tmp_path / "s.txt").write_text("x"); git(tmp_path, "add", "s.txt"); git(tmp_path, "commit", "-q", "-m", "s")
+    atag(tmp_path, "side-tag"); git(tmp_path, "checkout", "-q", "-"); r = row6(tmp_path); assert not r[2] and "ancestor-or-equal of HEAD: False" in r[3]  # tag on a commit that is not behind HEAD

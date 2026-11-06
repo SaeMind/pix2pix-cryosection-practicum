@@ -3,7 +3,7 @@
 usage: python closeout_checklist.py [--root .] [--manifest MANIFEST_SHA256.txt] [--closeout-dir DIR] [--out PATH.md]
 
 Rows: (1) 5 folds trained to epoch 100; (2) fold 5 scored once per checkpoint (best and final); (3) consolidated table complete (no PENDING);
-(4) figure png + pdf; (5) sha256 manifest present, no MISSING entry for a required item (results, fold 5 scores, locks, table, figure, pip freeze), every entry re-verifies; (6) a git tag points at HEAD.
+(4) figure png + pdf; (5) sha256 manifest present, no MISSING entry for a required item (results, fold 5 scores, locks, table, figure, pip freeze), every entry re-verifies; (6) an annotated tag exists whose message names nextbrain-fold3-oct30 and contains 'not merged to master' (case-insensitive), and whose commit is an ancestor of, or equal to, HEAD.
 Fold 5 access is existence-only plus the `epoch` column of its history.csv: no metric, no results file and no test image is opened by this script."""
 import argparse, csv, hashlib, re, subprocess, sys
 from pathlib import Path
@@ -57,9 +57,17 @@ def check(root, manifest, cdir=None):
         ok = bool(ents) and not req and not bad; det = f"{len(ents)} entries, {len(miss)} MISSING patterns ({len(req)} required: {req[:4]}), {len(bad)} failing re-hash" + (f" ({bad[:3]})" if bad else "")
     else: ok, det = False, "manifest missing"
     rows.append(("sha256 manifest verifies", [str(manifest.relative_to(root)) if manifest.is_relative_to(root) else str(manifest)], ok, det))
-    # 6. tag
-    t = subprocess.run(["git", "-C", str(root), "tag", "--points-at", "HEAD"], capture_output=True, text=True); tags = t.stdout.split()
-    rows.append(("git tag at HEAD", ["git tag --points-at HEAD"], bool(tags), f"tags: {tags}" if tags else "no tag at HEAD"))
+    # 6. annotated tag naming the source branch, ancestor-or-equal of HEAD (relaxed from "tag at HEAD": close-out artifacts are committed after the tag because outputs/ is git-ignored)
+    g = lambda *x: subprocess.run(["git", "-C", str(root), *x], capture_output=True, text=True)
+    good, seen = [], []
+    for ln in g("tag", "--list", "--format=%(refname:short) %(objecttype)").stdout.splitlines():
+        name, _, otype = ln.partition(" ")
+        if otype != "tag": seen.append(f"{name} (lightweight)"); continue
+        msg = g("tag", "--list", "--format=%(contents)", name).stdout; commit = g("rev-parse", f"{name}^{{commit}}").stdout.strip()
+        named = "nextbrain-fold3-oct30" in msg and "not merged to master" in msg.lower(); anc = bool(commit) and g("merge-base", "--is-ancestor", commit, "HEAD").returncode == 0
+        seen.append(f"{name} (annotated, message ok: {named}, ancestor-or-equal of HEAD: {anc})")
+        if named and anc: good.append(f"{name} -> {commit[:7]}")
+    rows.append(("annotated tag (names nextbrain-fold3-oct30, 'not merged to master'; ancestor-or-equal of HEAD)", ["git tag --list", "git rev-parse <tag>^{commit}", "git merge-base --is-ancestor <tag> HEAD"], bool(good), "; ".join(good) if good else ("; ".join(seen) if seen else "no tag")))
     return rows
 
 
