@@ -9,3 +9,7 @@ A pace check read the epoch number and seconds from outputs/nextbrain_fold5_he/h
 ## 2026-11-05 — P4b gating differs from the task as written
 
 The P4b task said to start the baseline recompute for folds 1, 2, 4 when runs/fold5/TRAINING_DONE appears. Folds 1, 2, 4 train on EX9-19 (Case 5), the fold 5 test donor, so the refit and its regression check would open Case 5 images before fold 5 scoring. Decision (Andrew, "do what you recommend", Nov 5, 2026): chain_p4b.sh waits for TRAINING_DONE AND a manual marker runs/P4B_GO, which is created only after fold 5 scoring is finished. No Case 5 image has been opened for P4b. recompute_baselines.py has been compile-checked only; it has not been run on real data (regression check not yet performed, UNVERIFIED).
+
+## 2026-11-05 — Fold 5 split manifest force-added
+
+splits/nextbrain_fold5.json was force-added in commit 2d18c43 (hash already locked, unchanged). The header comment in LOCK_HASHES.txt saying the manifest is git-ignored is now stale; the locked file was not edited.
