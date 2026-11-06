@@ -34,7 +34,7 @@ Must use validation information only. It may not use any test-set result, and fo
 
 * Rule A (eligibility, as intended by the stopping logic): extend a fold only if its best-validation epoch lies within the last 20 epochs of its 100-epoch run, i.e. validation L1 was still improving when the schedule ended. **Result on current data: no fold is eligible** (table above).
 * Rule B (fallback if the owner still wants an extension): pick the completed fold whose best-validation epoch is latest. **Result: fold 1** (best at epoch 53; folds 2-4 have it at 3-4). Fold 1 is also the fold whose end-of-run validation L1 is farthest above its best (0.0282, about 7 SD), so under the stopping rule below an early stop at epoch 200 is the expected outcome (UNVERIFIED expectation).
-* Disclosure: the selection table was inspected while drafting this plan, so Rules A and B are not blind to the data. Neither uses test results. The owner's choice and its date go here: `SELECTED FOLD: ____ (decided by ____ on ____)`.
+* Disclosure: the selection table was inspected while drafting this plan, so Rules A and B are not blind to the data. Neither uses test results. The owner's choice and its date go here: `SELECTED FOLD: 1, by Rule B (decided by Andrew on 2026-11-05, in this session, by choosing "Fold 1 (Rule B)")`. Rule A selected no fold, so this is the fallback rule; it rests on the validation table above only. Still OPEN: the stopping-rule anchor (section 5), the two test-scoring checkpoints (section 6) and the launch timing; all remain proposals until confirmed.
 
 ## 2. Start checkpoint
 
@@ -90,6 +90,6 @@ Do not edit `scripts/train_nextbrain_fold.py`. Propose a NEW file `scripts/train
 
 ## 11. Decisions needed from the owner before anything is built
 
-1. Is the extension wanted at all, given the validation evidence in section 0? (Rule A selects no fold.)
-2. If yes: confirm the fold (Rule B suggests fold 1) and the stopping-rule anchor (section 5).
+1. Is the extension wanted at all, given the validation evidence in section 0? (Rule A selects no fold.) Answered yes for fold 1 by choosing Rule B; no build or launch has been authorized yet.
+2. DECIDED 2026-11-05: extend fold 1 (Rule B). STILL OPEN: the stopping-rule anchor (section 5).
 3. Confirm the two test-scoring checkpoints (section 6) and the timing (after fold 5 training and scoring finish).
