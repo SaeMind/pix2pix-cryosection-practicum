@@ -1,6 +1,6 @@
 # Extension plan: constant-LR continuation of one NextBrain fold (DRAFT, unlocked)
 
-Status: DRAFT written 2026-11-05 before any extension run. Nothing here has been run. Exploratory and post hoc; no locked file, no tagged file and no existing training script is edited.
+Status: DRAFT written 2026-11-05; the code (section 10) was built the same day and tested on synthetic data only. No extension run has been started. Exploratory and post hoc; no locked file, no tagged file and no existing training script is edited.
 Wording: retrospective multi-dataset evaluation; one fold, one held-out donor, one seed; no significance claim and no clinical-validation claim.
 Sources: `scripts/train_nextbrain_fold.py` (read in full), `configs/nextbrain_fold3_he.json`, `runs/fold5/launch_fold5.sh`, `outputs/nextbrain_fold{1..5}_he/history.csv` (columns `epoch`, `val_L1`, `seconds`, `lr` only), and CPU loads of the folds 1-4 `ckpt_latest.pt` / `ckpt_best.pt` (state keys, `epoch`, optimizer lr). No test image and no score file was opened.
 
@@ -72,21 +72,16 @@ Test scoring only at two checkpoints fixed before launch: (a) the extension's be
 
 This is a constant-learning-rate continuation from a point where the original schedule had decayed the lr to zero. Restarting at 2e-4 is a 50-fold jump from the last used lr (3.9e-6) with Adam moments built at low lr, i.e. a warm restart. It is NOT a 200-, 500- or 1000-epoch schedule trained from scratch and cannot answer what a longer decay schedule would have achieved. One fold, one seed, no replicate; validation-based stopping only.
 
-## 10. Code changes needed (nothing below has been written)
+## 10. Code changes (BUILT 2026-11-05; NOT LAUNCHED)
 
-Do not edit `scripts/train_nextbrain_fold.py`. Propose a NEW file `scripts/train_nextbrain_ext.py` (a copy of the `--mode train` branch with the changes below), run with the unchanged fold config.
+`scripts/train_nextbrain_fold.py` is not edited. New files, all at the repo root (not in `scripts/`): `score_fold.py` refuses to score fold 5 unless `git status --untracked-files=all` is clean for `scripts`, `configs`, `models`, `util`, `data`, `options` and a few named files, so a new or uncommitted file under those paths would block the fold 5 scoring. Root-level files are outside that scope.
 
-1. New arguments: `--start_ckpt` (required), `--out_dir` (default `outputs/nextbrain_fold<k>_he_ext`; refuse if it equals the original dir or if the start checkpoint's directory), `--max_epoch 1000`, `--record_every 100`, `--lr` (default: config `lr`).
-2. Remove the `E == epochs_const + epochs_decay` assertion; loop `for ep in range(start, max_epoch)` with `start = 100`.
-3. LR: build no `LambdaLR` (or a constant one). After loading `oG`/`oD` from the start checkpoint, set `param_group["lr"] = cfg["lr"]` for every group, because the stored lr is 0.0. Log lr per epoch to prove it.
-4. Start checkpoint loading: restore G, D, `oG`, `oD`, CPU and MPS RNG; do NOT restore `sG`/`sD`; start a fresh extension `hist` (epochs 101+); keep `orig_best_val` and `orig_best_epoch` from the checkpoint for the rule. Hash the start checkpoint before and after the run.
-5. Resume inside the extension directory (its own `ckpt_latest.pt`) with the same restored state as the existing script, plus the rule bookkeeping.
-6. Snapshots every `record_every` epochs: G-only `ckpt_ep{N}.pt` with `epoch`, `val_L1`, `cfg`; sha256 of each written to `EXT_RECORD.csv`.
-7. `EXT_RECORD.csv` writer and the stopping rule of section 5 (frozen `sd20_reference` computed from the original `history.csv` at launch and written to the header); write `EXT_DONE.txt` with the stop reason (`rule` or `epoch_1000`).
-8. Keep the test-isolation assertions and the per-epoch seeding unchanged; keep the epoch-10 check out (not applicable).
-9. A new scoring script `score_ext.py` (not `score_fold.py`, not `eval_nextbrain_test_fold.py`): once-only sentinel per checkpoint, the same `load()`/`metrics()` as the locked evaluator, outputs under the extension directory, labeled EXPLORATORY. Its two checkpoints and its own hash must be recorded before the first extension epoch.
-10. Tests (`tests/test_train_ext.py`, CPU, tiny synthetic data via the existing smoke patterns): lr is 2e-4 after loading a checkpoint with stored lr 0.0; the original checkpoint hash is unchanged; the script refuses the original directory; EXT_RECORD cadence and the rule decisions on a synthetic history; resume continues the epoch counter.
-11. Optional: one line in `closeout_manifest.sh` for `_he_ext` (only if the extension is part of the close-out).
+* `train_nextbrain_ext.py`: the extension trainer. Implements items 1-8 of the earlier list: `--start_ckpt` required; out dir must end in `_ext` and may not be the start checkpoint's directory; epoch counter continues from 100; no scheduler, lr set to 2e-4 after loading the Adam state (the stored lr is 0.0); G-only `ckpt_ep<N>.pt` snapshots, `EXT_RECORD.csv` rows and the section 5 rule at every `--record_every` epochs; `EXT_START.json` (start sha256, `sd20_reference`, original best, lr, git HEAD, sha256 of `score_ext.py`); `EXT_DONE.txt` (stop reason, final epoch, final checkpoint, start checkpoint hash before and after); resume from the extension's own `ckpt_latest.pt` (refused if `EXT_START.json` is absent); test-isolation assertions copied from the original; debug flags `--smoke_iters`, `--synthetic_npz`, `--device cpu`.
+* `score_ext.py`: one-time test scoring of the extension's `best` (`ckpt_best.pt`) or `final` (`ckpt_ep<final_epoch>.pt`) checkpoint. Refuses unless `EXT_DONE.txt` exists, its own sha256 equals the hash frozen in `EXT_START.json` at launch (so editing it after launch needs a logged deviation), and the start checkpoint was unchanged; the once-only sentinel `.scored_ext_<checkpoint>` is created atomically before any test image is read. Writes `score_ext_<checkpoint>.json/.md` in the folds 1-4 results schema (`schema_adapter.py` reads it; `checkpoint` = `ext_best` / `ext_final`), labeled EXPLORATORY (post hoc). `load()`, `metrics()`, `boot()` are copied from `scripts/eval_nextbrain_test_fold.py`.
+* `tests/test_train_ext.py` (10 tests, synthetic data, CPU, pix2pix_env subprocesses): rule arithmetic including the strict inequality; SD over the last 20 epochs only; lr reset from a stored 0.0 and constant; original checkpoint hash and directory untouched; record cadence, snapshot hashes; rule-triggered stop; refusals (bad out dir, original dir, non-empty dir, wrong start epoch, misaligned max epoch, finished run, resume dir without `EXT_START.json`); resume continues the counter; scoring once per checkpoint, schema readable, and four guard refusals that create no sentinel.
+* Not done: the optional `closeout_manifest.sh` line for `_he_ext`; any comparison table of extension vs original results.
+* UNVERIFIED: the real-data branch of `train_nextbrain_ext.py` (the `load()` copy, split and metadata handling) and of `score_ext.py` has not been executed, because no real image was read; it is a line-for-line copy of the originals. A real-data smoke on fold 1 train/val (`--smoke_iters`) would check it without touching test images, but it writes into an `_ext` directory and was not run. MPS behaviour of the new scripts is also unverified (tests used CPU).
+* Launch is a separate decision: it needs the open items in section 11, free MPS (fold 5 training and scoring finished), and the `score_ext.py` hash is frozen at that moment.
 
 ## 11. Decisions needed from the owner before anything is built
 
