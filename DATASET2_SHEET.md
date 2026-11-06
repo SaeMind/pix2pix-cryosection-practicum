@@ -33,6 +33,34 @@ Sources of the values below: `dataset_description.json`, `README`, `CHANGES`, th
 | Lead time | 0 days | observed |
 | Local copy | `~/practicum_data/ds003590/data/` (outside the repo and iCloud); only the 4 histology volumes and the T2w; mni-mapping and tmpn9k_ybjn skipped. Not committed. Downloaded 2026-11-05 (curl, 2 MB/s, one file at a time); all 5 byte counts equal the listing, `gzip -t` OK, full headers equal the 8 KB parse, decompressed length equals vox_offset + prod(dim) x bitpix/8 for each. SHA-256 per file in `~/practicum_data/ds003590/data_sha256.txt` (not in the repo) | this task |
 
+## Autocorrelation
+
+Source: `~/practicum_data/ds003590/autocorr_report.md` (outside the repo; generated 2026-11-06 by a read-only script, CPU). Volume: `historecon` nissl (not revision-1), 448 x 320 x 628 x 3 at 0.25 mm; grayscale = mean of the 3 channels; 72.6% of grayscale voxels are exactly zero (background). Mean Pearson r between slice k and k+lag over all available k, per axis (0, 1, 2 = array axes; affine codes I, L, P), lags 1, 2, 4, 8, 16, 32, 64 only. "Lag where r < T" is the first tested lag whose mean r is below T (no interpolation; mm = slices x 0.25).
+
+All-pixel version (as specified; all 128 x 128 pixels, includes the zero background):
+
+| axis | lag-1 r | lag where r < 0.5 | lag where r < 0.2 |
+|---|---|---|---|
+| 0 | 0.967 | not reached by lag 64 (> 64 slices, > 16 mm) | not reached by lag 64 |
+| 1 | 0.959 | not reached by lag 64 (> 64 slices, > 16 mm) | not reached by lag 64 |
+| 2 | 0.939 | not reached by lag 64 (> 64 slices, > 16 mm) | not reached by lag 64 |
+
+Lowest all-pixel value at lag 64 is 0.551 (axis 1).
+
+Foreground-only version (pixels non-zero in at least one of the two slices; sensitivity):
+
+| axis | lag-1 r | lag where r < 0.5 | lag where r < 0.2 |
+|---|---|---|---|
+| 0 | 0.685 | 2 slices, 0.5 mm | 8 slices, 2 mm |
+| 1 | 0.696 | 2 slices, 0.5 mm | 8 slices, 2 mm |
+| 2 | 0.352 | 1 slice, 0.25 mm | 4 slices, 1 mm |
+
+The two versions disagree widely, so neither alone fixes a buffer width.
+
+Section axis: axis 2 (affine code P) has the lowest lag-1 r in both versions (all pixels 0.939; foreground 0.352 vs about 0.69 for axes 0 and 1), while axes 0 and 1 show isolated bad slice pairs (lag-1 minimum r 0.385 and 0.464 vs 0.724 for axis 2). Inference: axis 2 is the likely physical sectioning axis. **UNVERIFIED**: README, CHANGES and dataset_description.json do not state the sectioning axis or plane; the P code is derived from the affine.
+
+Limits of this measurement: one subject; one stain volume (historecon nissl; revision-1 nissl and the other stains not analysed); pixelwise correlation on nearest-neighbour 128 x 128 subsamples (about 2.5 to 5 voxels apart in-plane), so it is sensitive to fine texture and registration jitter, not only to anatomical continuity; coarse 7-point lag grid (the first-lag-below-threshold reading can overstate the true crossing by up to the gap to the previous tested lag). T2w reference rows are in the report, not used here. No buffer width is chosen in this section.
+
 ## Limits
 
 | limit | detail |
