@@ -1,0 +1,8 @@
+# Dataset #2 lock, written 2026-11-12T02:10:32Z (UTC), declared before Dataset #2 scoring
+# split axis 2 is UNVERIFIED (inferred); seed 20261111; buffer 37 slices
+a4331774be58de214874051ec72fdbd00486dd1244a071a33ac6d0c0ac2e2515  [external] ~/practicum_data/ds003590/data/derivatives_historecon_sub-01_sub-01_res-0.25_nissl.nii.gz
+fd5e5b099f1809717d25cfa6c6b0265cbc8d023b5bbe03fa38575670dbead8a4  splits/dataset2_split.json
+ec125b929cc4b5d4ec6cb1e1ed665ee0c022663ab258cc2631199b4e34a9c310  splits/dataset2_autocorr_mask.json
+cba53ec30c825f3bcad44e58f5f8a0b12d3a5892136f24e762e653f6c07f224a  scripts/dataset2_autocorr_mask.py
+03456511d1a4a14cd79460c2ce78e734cdd157194305f71b5cda273b3af2d0d0  scripts/dataset2_make_split.py
+6ce1e0b8922a09a99d25cc21fa7052585aace1238a9beb59ff6ec4b1e266a78b  SPLIT_DATASET2.md
