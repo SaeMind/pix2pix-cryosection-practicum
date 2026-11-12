@@ -14,3 +14,6 @@ cba53ec30c825f3bcad44e58f5f8a0b12d3a5892136f24e762e653f6c07f224a  scripts/datase
 03456511d1a4a14cd79460c2ce78e734cdd157194305f71b5cda273b3af2d0d0  scripts/dataset2_make_split.py
 6ce1e0b8922a09a99d25cc21fa7052585aace1238a9beb59ff6ec4b1e266a78b  SPLIT_DATASET2.md
 74c4aab02fd94b3e8b5986944481afbd42f0aeb8ec13b12ff911b4ae128c0a37  LOCK_DATASET2.txt
+# fold 5 score files: recorded after scoring; not a pre-registration (2026-11-12T02:13:57Z UTC)
+6296f3717ab4278c0408f930f0eeff733600b7d13c060f45c93a7f5a6c17be8e  outputs/nextbrain_fold5_he/score_best.json
+35d120ddabaa6b47acfd75f10dae801c9b931ec48773425972dfbd239f446a3f  outputs/nextbrain_fold5_he/score_final.json
