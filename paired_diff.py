@@ -12,7 +12,8 @@ Reading convention: CI wholly below zero -> "lower L1 than the <comparator> in t
 (CI wholly above zero -> "higher L1 than the <comparator> in that fold" is the symmetric wording added here; one-block folds -> "not estimable".)
 usage: python paired_diff.py --results F1.json:BASE1.json --results F3.json:BASE3.json ... [--comparator gray_level_LUT] [--metric L1] [--checkpoint best] [--json out.json]
        python paired_diff.py --table long.csv"""
-import argparse, json, math
+import argparse, json, math, sys
+from pathlib import Path
 import numpy as np
 from scipy.stats import wilcoxon
 
@@ -152,10 +153,50 @@ def to_markdown(res):
     return "\n".join(L)
 
 
+D2_SEEDS, D2_CKPTS, D2_COMP = (20261111, 20261112, 20261113), ("final", "best"), ("gray_level_LUT", "mean_train_target")
+
+
+def dataset2_descriptive(scores_dir="qc/dataset2_test_scores", metric="L1"):
+    """--dataset dataset2: descriptive per-slice differences d = Pix2Pix - comparator for every seed and checkpoint, per test block and pooled (slice-weighted).
+    No bootstrap, no p-value, no interval (two test blocks, one donor). Reads the score files written by scripts/dataset2_score_test.py."""
+    sd = Path(scores_dir); base = json.load(open(sd / "baselines_test.json"))["results"]; out = []
+    for c in D2_COMP:
+        bs = base[c]["per_slice"]
+        for seed in D2_SEEDS:
+            for ck in D2_CKPTS:
+                s = json.load(open(sd / f"seed{seed}_{ck}.json")); ps = s["per_slice"]
+                assert ps["ids"] == bs["ids"], f"slice ids differ for seed {seed} {ck}"
+                d = np.array(ps[metric]) - np.array(bs[metric]); ids = np.array(ps["ids"]); blocks = {}
+                for name in s["blocks"]:
+                    lo, hi = (int(v) for v in name.split("_")[1].split("-")); m = (ids >= lo) & (ids <= hi); blocks[name] = dict(n=int(m.sum()), mean_diff=float(d[m].mean()), median_diff=float(np.median(d[m])), frac_slices_pix2pix_better=float((d[m] > 0).mean() if metric in HIGHER_BETTER else (d[m] < 0).mean()))
+                out.append(dict(comparator=c, seed=seed, checkpoint=ck, metric=metric, n_slices=int(len(d)), pooled_mean_diff=float(d.mean()), pooled_median_diff=float(np.median(d)),
+                                frac_slices_pix2pix_better=float((d > 0).mean() if metric in HIGHER_BETTER else (d < 0).mean()), blocks=blocks))
+    return out
+
+
+def dataset2_markdown(rows):
+    f = lambda x: f"{x:+.4f}"; metric = rows[0]["metric"]
+    L = [f"# Dataset #2 paired per-slice differences, Pix2Pix minus comparator ({metric})", "",
+         "Retrospective multi-dataset evaluation. One donor, two test blocks, descriptive only: no bootstrap, no interval, no p-value, no significance claim. Within-donor, not generalizable.",
+         "d = metric(Pix2Pix) - metric(comparator) on the same slice" + (" (positive favours Pix2Pix)." if metric in HIGHER_BETTER else " (negative favours Pix2Pix)."), "Lookup = non-ML pixel-value matching from the training set (gray_level_LUT).", ""]
+    for c in D2_COMP:
+        L += [f"## vs {c}", "", "| seed | ckpt | block | n | mean d | median d | frac slices Pix2Pix better |", "|---|---|---|---|---|---|---|"]
+        for r in [x for x in rows if x["comparator"] == c]:
+            for name, b in r["blocks"].items(): L.append(f"| {r['seed']} | {r['checkpoint']} | {name} | {b['n']} | {f(b['mean_diff'])} | {f(b['median_diff'])} | {b['frac_slices_pix2pix_better']:.2f} |")
+            L.append(f"| {r['seed']} | {r['checkpoint']} | pooled | {r['n_slices']} | {f(r['pooled_mean_diff'])} | {f(r['pooled_median_diff'])} | {r['frac_slices_pix2pix_better']:.2f} |")
+        L.append("")
+    return "\n".join(L)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0]); ap.add_argument("--results", action="append", default=[], help="RESULTS.json[:BASELINE.json]; repeat per fold"); ap.add_argument("--table")
+    ap.add_argument("--dataset", choices=["nextbrain", "dataset2"], default="nextbrain"); ap.add_argument("--scores-dir", default="qc/dataset2_test_scores")
     ap.add_argument("--comparator", default="gray_level_LUT", choices=["gray_level_LUT", "mean_train_target"]); ap.add_argument("--metric", default="L1", choices=list(sa.METRICS)); ap.add_argument("--checkpoint", default="best")
     ap.add_argument("--resamples", type=int, default=B_DEFAULT); ap.add_argument("--json"); a = ap.parse_args()
+    if a.dataset == "dataset2":
+        res = dataset2_descriptive(a.scores_dir, a.metric)
+        if a.json: json.dump(res, open(a.json, "w"), indent=1)
+        print(dataset2_markdown(res)); sys.exit(0)
     rows = sa.read_csv(a.table) if a.table else []
     for spec in a.results:
         p, _, b = spec.partition(":"); rows += sa.load_results(p, b or None)[1]

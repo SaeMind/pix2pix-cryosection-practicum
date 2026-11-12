@@ -183,3 +183,28 @@ def test_reading_wording_is_comparator_specific():
     assert pdf.reading(st, "X", "L1", "mean_train_target") == "lower L1 than the mean-target baseline in X"
     assert pdf.reading(st, "X", "L1", "gray_level_LUT") == "lower L1 than the gray-level lookup in X"
     assert pdf.reading(dict(ci_estimable=True, ci95_block_bootstrap=[0.1, 0.2]), "X", "L1", "mean_train_target") == "higher L1 than the mean-target baseline in X"
+
+
+# ---- --dataset dataset2 (descriptive only, synthetic score files) ---------------------------------------------------------------------------------------------------------
+def _d2_scores(tmp_path, effect):
+    ids = list(range(96, 100)) + list(range(378, 381)); blk = {"block1_96-99": 4, "block4_378-380": 3}
+    mk = lambda v: {"ids": ids, "L1": v, "SSIM": [0.4] * 7, "PSNR": [15.0] * 7, "L1_full": v}
+    lut = [0.10 + 0.001 * i for i in range(7)]; (tmp_path / "baselines_test.json").write_text(json.dumps({"results": {"gray_level_LUT": {"per_slice": mk(lut)}, "mean_train_target": {"per_slice": mk([x + 0.02 for x in lut])}}}))
+    for s in pdf.D2_SEEDS:
+        for ck in pdf.D2_CKPTS: (tmp_path / f"seed{s}_{ck}.json").write_text(json.dumps({"per_slice": mk([x + effect for x in lut]), "blocks": {k: {"n": n} for k, n in blk.items()}}))
+    return tmp_path
+
+
+def test_dataset2_descriptive_differences_and_no_inference(tmp_path):
+    rows = pdf.dataset2_descriptive(_d2_scores(tmp_path, -0.03))
+    assert len(rows) == 2 * 3 * 2
+    r = next(x for x in rows if x["comparator"] == "gray_level_LUT" and x["seed"] == 20261111 and x["checkpoint"] == "final")
+    assert r["pooled_mean_diff"] == pytest.approx(-0.03) and r["n_slices"] == 7 and set(r["blocks"]) == {"block1_96-99", "block4_378-380"}
+    assert r["blocks"]["block1_96-99"]["n"] == 4 and r["frac_slices_pix2pix_better"] == 1.0
+    assert not {"ci95_block_bootstrap", "wilcoxon_p_sensitivity_only"} & set(r)
+    md = pdf.dataset2_markdown(rows); assert "no bootstrap" in md and "descriptive only" in md and "Lookup = non-ML pixel-value matching from the training set" in md
+
+
+def test_dataset2_rejects_misaligned_slice_ids(tmp_path):
+    d = _d2_scores(tmp_path, 0.0); p = d / "seed20261111_final.json"; j = json.loads(p.read_text()); j["per_slice"]["ids"][0] = 1; p.write_text(json.dumps(j))
+    with pytest.raises(AssertionError): pdf.dataset2_descriptive(d)

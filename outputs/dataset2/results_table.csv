@@ -1,0 +1,25 @@
+method,block,n,L1,SSIM,PSNR
+Pix2Pix seed 20261111 final (primary),block1_96-152,51,0.089259,0.452333,16.738369
+Pix2Pix seed 20261111 final (primary),block4_378-434,41,0.102335,0.397135,15.643129
+Pix2Pix seed 20261111 final (primary),pooled (slice-weighted),92,0.095086,0.427734,16.250273
+Pix2Pix seed 20261111 best (secondary),block1_96-152,51,0.117205,0.489564,16.327015
+Pix2Pix seed 20261111 best (secondary),block4_378-434,41,0.125853,0.404463,15.150778
+Pix2Pix seed 20261111 best (secondary),pooled (slice-weighted),92,0.121059,0.451639,15.802822
+Pix2Pix seed 20261112 final (primary),block1_96-152,51,0.088369,0.464240,16.696670
+Pix2Pix seed 20261112 final (primary),block4_378-434,41,0.102446,0.387322,15.673573
+Pix2Pix seed 20261112 final (primary),pooled (slice-weighted),92,0.094642,0.429961,16.240725
+Pix2Pix seed 20261112 best (secondary),block1_96-152,51,0.079376,0.544769,17.584220
+Pix2Pix seed 20261112 best (secondary),block4_378-434,41,0.095939,0.439054,16.023291
+Pix2Pix seed 20261112 best (secondary),pooled (slice-weighted),92,0.086757,0.497657,16.888589
+Pix2Pix seed 20261113 final (primary),block1_96-152,51,0.089171,0.456575,16.693123
+Pix2Pix seed 20261113 final (primary),block4_378-434,41,0.103388,0.386761,15.579411
+Pix2Pix seed 20261113 final (primary),pooled (slice-weighted),92,0.095507,0.425462,16.196795
+Pix2Pix seed 20261113 best (secondary),block1_96-152,51,0.083422,0.481692,17.260998
+Pix2Pix seed 20261113 best (secondary),block4_378-434,41,0.096389,0.409375,15.886694
+Pix2Pix seed 20261113 best (secondary),pooled (slice-weighted),92,0.089201,0.449464,16.648537
+Lookup (gray_level_LUT),block1_96-152,51,0.066386,0.607069,19.551974
+Lookup (gray_level_LUT),block4_378-434,41,0.086912,0.516092,16.958643
+Lookup (gray_level_LUT),pooled (slice-weighted),92,0.075534,0.566525,18.396250
+Mean image (mean_train_target),block1_96-152,51,0.116887,0.464982,16.258227
+Mean image (mean_train_target),block4_378-434,41,0.221984,0.326336,11.064527
+Mean image (mean_train_target),pooled (slice-weighted),92,0.163724,0.403194,13.943643
