@@ -17,3 +17,12 @@ cba53ec30c825f3bcad44e58f5f8a0b12d3a5892136f24e762e653f6c07f224a  scripts/datase
 # fold 5 score files: recorded after scoring; not a pre-registration (2026-11-12T02:13:57Z UTC)
 6296f3717ab4278c0408f930f0eeff733600b7d13c060f45c93a7f5a6c17be8e  outputs/nextbrain_fold5_he/score_best.json
 35d120ddabaa6b47acfd75f10dae801c9b931ec48773425972dfbd239f446a3f  outputs/nextbrain_fold5_he/score_final.json
+# Dataset #2 protocol, loader, scripts and val-only baselines: declared before Dataset #2 scoring (2026-11-12T02:32:24Z UTC)
+f93b355eb7bafce3f23f95ddbb680c52af11e21df4b4d5c8b2baf8b6c088c7a6  PROTOCOL_DATASET2.md
+473917c78acfec2b09d06c274d596c8bebf0cdb721d65defec2a4035716049d6  mpbench/dataset2_io.py
+06ed671f15711bae376d1e987e0c4ff3bbaf08efe65b11b6ba21ddcf395f8c34  mpbench/adapters/dataset2.py
+74763528a9ce43c10d79a472b32c86febc3c409183d2e3d010c64706cd1a2c25  scripts/dataset2_common.py
+019d0364b32cd11c3c573e03cc692e0c27cc0601df38762e2edbd953ee7c99f5  scripts/dataset2_preprocess.py
+0481bc75c0219618e43a1c7f4118b16cd4929f04671b2d522fef52ba99dc2951  scripts/dataset2_baselines.py
+284b3d50f2b6b77d129339e3393b36ec42958cdb28021a70128ecec38f3a4d2b  scripts/dataset2_smoke_train.py
+55318bd94e685cd7ebde9196c0bad5defaa684fff496804811fd4fe6405b7048  qc/dataset2_val_baselines.json

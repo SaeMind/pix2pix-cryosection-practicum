@@ -1,0 +1,45 @@
+{
+ "purpose": "pipeline smoke test only (3 epochs); not a result",
+ "device": "mps",
+ "n_train": 201,
+ "n_val": 47,
+ "config": "configs/nextbrain_fold5_he.json",
+ "seed": 1234,
+ "t2w_hi_train_only": 0.7002668380737305,
+ "epochs": [
+  {
+   "epoch": 1,
+   "train_seconds": 24.6,
+   "epoch_seconds_incl_val": 27.2,
+   "train_L1_all_pixels": 0.24622466433700638,
+   "val_L1": 0.11959011282058472,
+   "val_SSIM": 0.4084994799279152,
+   "val_PSNR": 14.793679886130061,
+   "val_L1_full": 0.017076501721872927
+  },
+  {
+   "epoch": 2,
+   "train_seconds": 32.1,
+   "epoch_seconds_incl_val": 34.6,
+   "train_L1_all_pixels": 0.08202121981340854,
+   "val_L1": 0.15889460498348196,
+   "val_SSIM": 0.2868858369741034,
+   "val_PSNR": 12.999373092075084,
+   "val_L1_full": 0.015961630042008262
+  },
+  {
+   "epoch": 3,
+   "train_seconds": 33.2,
+   "epoch_seconds_incl_val": 35.2,
+   "train_L1_all_pixels": 0.0753901941859307,
+   "val_L1": 0.14659572043951521,
+   "val_SSIM": 0.2919290363788605,
+   "val_PSNR": 13.533367931557677,
+   "val_L1_full": 0.01508624283002412
+  }
+ ],
+ "mean_train_seconds_per_epoch": 29.96666666666667,
+ "mean_seconds_per_epoch_incl_val": 32.333333333333336,
+ "test_split_opened": false,
+ "checkpoint_saved": false
+}
