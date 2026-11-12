@@ -1,0 +1,25 @@
+method,block,n,L1,SSIM,PSNR
+Pix2Pix seed 20261111 epoch 100 (final),block1_96-152,51,0.089259,0.452333,16.738369
+Pix2Pix seed 20261111 epoch 100 (final),block4_378-434,41,0.102335,0.397135,15.643129
+Pix2Pix seed 20261111 epoch 100 (final),pooled (slice-weighted),92,0.095086,0.427734,16.250273
+Pix2Pix seed 20261112 epoch 100 (final),block1_96-152,51,0.088369,0.464240,16.696670
+Pix2Pix seed 20261112 epoch 100 (final),block4_378-434,41,0.102446,0.387322,15.673573
+Pix2Pix seed 20261112 epoch 100 (final),pooled (slice-weighted),92,0.094642,0.429961,16.240725
+Pix2Pix seed 20261113 epoch 100 (final),block1_96-152,51,0.089171,0.456575,16.693123
+Pix2Pix seed 20261113 epoch 100 (final),block4_378-434,41,0.103388,0.386761,15.579411
+Pix2Pix seed 20261113 epoch 100 (final),pooled (slice-weighted),92,0.095507,0.425462,16.196795
+Pix2Pix seed 20261111 extension epoch 200,block1_96-152,51,0.083380,0.488075,17.095782
+Pix2Pix seed 20261111 extension epoch 200,block4_378-434,41,0.097636,0.413614,15.909286
+Pix2Pix seed 20261111 extension epoch 200,pooled (slice-weighted),92,0.089733,0.454891,16.567017
+Pix2Pix seed 20261111 extension epoch 500,block1_96-152,51,0.091046,0.455652,16.550277
+Pix2Pix seed 20261111 extension epoch 500,block4_378-434,41,0.103611,0.386108,15.671637
+Pix2Pix seed 20261111 extension epoch 500,pooled (slice-weighted),92,0.096646,0.424660,16.158709
+Pix2Pix seed 20261111 extension epoch 1000,block1_96-152,51,0.089231,0.462044,16.675068
+Pix2Pix seed 20261111 extension epoch 1000,block4_378-434,41,0.099147,0.406763,15.876050
+Pix2Pix seed 20261111 extension epoch 1000,pooled (slice-weighted),92,0.093650,0.437408,16.318984
+Lookup (gray_level_LUT),block1_96-152,51,0.066386,0.607069,19.551974
+Lookup (gray_level_LUT),block4_378-434,41,0.086912,0.516092,16.958643
+Lookup (gray_level_LUT),pooled (slice-weighted),92,0.075534,0.566525,18.396250
+Mean image (mean_train_target),block1_96-152,51,0.116887,0.464982,16.258227
+Mean image (mean_train_target),block4_378-434,41,0.221984,0.326336,11.064527
+Mean image (mean_train_target),pooled (slice-weighted),92,0.163724,0.403194,13.943643
