@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mpbench"
+version = "0.1.0"
+description = "Benchmark schema v1 and loader for paired multi-modal image datasets"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7", "numpy", "pillow"]
+
+[tool.setuptools.packages.find]
+include = ["mpbench*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

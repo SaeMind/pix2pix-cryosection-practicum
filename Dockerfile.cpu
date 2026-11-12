@@ -1,0 +1,24 @@
+# CPU-only image for the synthetic smoke test. Not built or tested yet (UNVERIFIED).
+FROM python:3.11-slim
+
+ENV OMP_NUM_THREADS=1 \
+    MKL_NUM_THREADS=1 \
+    CUDA_VISIBLE_DEVICES="" \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1
+
+WORKDIR /app
+
+# CPU torch first, from the CPU wheel index; versions mirror .github/workflows/ci.yml.
+RUN python -m pip install "torch==2.4.0" --index-url https://download.pytorch.org/whl/cpu \
+    && python -m pip install "numpy==1.26.4" "Pillow==10.4.0" "pytest==8.3.3"
+
+# Package metadata and source only; no data, weights or outputs are copied (see .dockerignore, to be added).
+COPY pyproject.toml ./
+COPY mpbench ./mpbench
+RUN python -m pip install --no-deps -e .
+
+COPY tests ./tests
+COPY scripts ./scripts
+
+CMD ["python", "-m", "mpbench.synthetic_smoke"]
