@@ -61,3 +61,5 @@ db7db2b9a05dcd139f641b8292003e22c1a7c7f6b34272896a7badeb0b6507ab  runs/dataset2_
 8c7653ccf57ba61620f977d743e18da4b57dbf344d89555a854203dd76819924  runs/dataset2_seed20261111_ext/ckpt_ep800.pt
 e089da89d8b21fe161760752b2d23deca7397cab5a20be8804ef4b64acff5827  runs/dataset2_seed20261111_ext/ckpt_ep900.pt
 4760e9450acca7d2e2a41f4008e5d267ee26423c3cb4d5c0366024402a84e378  runs/dataset2_seed20261111_ext/ckpt_ep1000.pt
+# Dataset #2 extension scorer (EXPLORATORY): declared before extension scoring, hashed before first use (2026-11-12T21:22:33Z UTC)
+fce872ffe0290c3c9d42be3bbaf99731a6aaaded8a31596e6d3667e16b447e8f  scripts/dataset2_score_ext.py
