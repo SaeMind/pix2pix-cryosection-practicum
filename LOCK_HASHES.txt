@@ -63,3 +63,7 @@ e089da89d8b21fe161760752b2d23deca7397cab5a20be8804ef4b64acff5827  runs/dataset2_
 4760e9450acca7d2e2a41f4008e5d267ee26423c3cb4d5c0366024402a84e378  runs/dataset2_seed20261111_ext/ckpt_ep1000.pt
 # Dataset #2 extension scorer (EXPLORATORY): declared before extension scoring, hashed before first use (2026-11-12T21:22:33Z UTC)
 fce872ffe0290c3c9d42be3bbaf99731a6aaaded8a31596e6d3667e16b447e8f  scripts/dataset2_score_ext.py
+# Dataset #2 extension test scores (EXPLORATORY): recorded after scoring; not a pre-registration (2026-11-12T21:23:17Z UTC)
+668c823e670fb2b78e151e181499b942e383163156a479d2396392e381caf815  qc/dataset2_test_scores_ext/seed20261111_ep1000.json
+0c4248395a410135e0f36f56170e1c9fb0a762c1842e83ad2dc83964f1b1af21  qc/dataset2_test_scores_ext/seed20261111_ep200.json
+7b1517ecf47c25eeb7b0383601a9feeeb10b2b4782ce3eee084280d38fe8a9b9  qc/dataset2_test_scores_ext/seed20261111_ep500.json
