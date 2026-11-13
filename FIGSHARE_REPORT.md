@@ -6,7 +6,7 @@ Written 2026-11-12 (CST) / 2026-11-13 (UTC). Nothing in this file has been sent 
 
 - Records: 10.21942/uva.16834114 (brain 12-2017, 10 files) and 10.21942/uva.14260064 (brain 15-2017, 11 files); license CC BY 4.0; no login or credentials were needed.
 - Four files are cut by the server: for byte ranges starting at 629,145,600 (600 MiB) the server returns HTTP 206 with 0 bytes. Everything before that offset downloads normally. For the one file scanned in detail, service resumes at about 1,073,741,824 (2^30 = 1 GiB).
-- All 16 other files of the two 3D-reconstruction records downloaded and matched Figshare's MD5 (at the time of writing; see PAIR_AVAILABILITY.md for the final state).
+- All 17 other files of the two 3D-reconstruction records downloaded and matched Figshare's MD5 (size and MD5 checked at download and again independently on 2026-11-13; the last file finished at 01:43:12Z).
 - The same range probes on the three MNI-coregistration mapping files over 600 MiB (6.2 GB, 6.2 GB, 5.5 GB) were all served in full at all three offsets, so the fault is not general to the server or to every large file.
 - Cause: **UNVERIFIED**. The offsets are exact binary sizes (600 MiB, 1 GiB), which looks like a storage or caching fault on the server side, not a client issue. Both URL forms behave the same, and HTTP/1.1 and HTTP/2 behave the same.
 
@@ -82,7 +82,7 @@ The other MNI-record files are all under 600 MiB and were not probed: the nine 1
 - 2026-11-13T01:12Z to 01:14Z: 1 MB diagnostics (3.1).
 - 2026-11-13T01:14:16Z: 12-2017 R2star stalled twice at 629,145,600; downloader stopped itself.
 - 2026-11-13T01:14Z to 01:22Z: 1 KB scan and probes (3.2, 3.3).
-- 2026-11-13T01:22:40Z: download of the 9 unaffected 15-2017 volumes and the PNG started; all verified by MD5 except as noted in PAIR_AVAILABILITY.md.
+- 2026-11-13T01:22:40Z: download of the 9 unaffected 15-2017 volumes and the PNG started; the last file finished at 01:43:12Z and all passed MD5.
 - 2026-11-13T01:40:53Z: MNI mapping-file probes (3.4).
 
 ## 5. Contact addresses
