@@ -195,3 +195,16 @@ b5e0a0e0cfb5fdffb6e2739cf30712020a9c5ae86c8df365474c1d815c8607ac  outputs/3d/ben
 d9a97511c0612aa3a1c152f6971195ee0661897c0a2f7def17d16638f36f977d  outputs/dataset3/count3d_patches.json
 # Dataset #3 errata: recorded after scoring; not a pre-registration (2026-11-13T14:29:21Z UTC)
 ae5c078d264e3b85f6474ea33d8ec4c5f9b0cc157fbd1e5f4c5c5b306804c9b4  ERRATA_DATASET3.md
+# 3D split and protocol: declared before 3D training (2026-11-13T14:34:40Z UTC); nothing 3D trained yet (the extent counts, split script and read-only counts ran first)
+48d93f98e705bad7db35bfc5f5abbf7b1cd3e0ce7b9943583cc4a55d472d0013  splits/dataset3d_split.json
+0cb4feac1e57dbafc464eece6e0e5f35f7ae9890607223cb228db4ed33e40dc7  SPLIT_DATASET3D.md
+d240cfde9633cd52be6030ad3f14af304d023ea62ae65ec8235584fbd18d0186  PROTOCOL_DATASET3D.md
+69c3e8e23cfb8941e1ecf08ada918bcc08edc646837e63e2aad1d313f70ec263  configs/dataset3d_pix2pix.json
+0862e1339542a19a06e595e9244787e38bcf18383ce5997182140d41cbc6692a  scripts/dataset3d_make_split.py
+4871707b753d2f0a5050f9ae38bde9b79132726b6af1ba2cc841b8a02ddec7a3  scripts/dataset3d_extent_counts.py
+e1c3ef53ef1728947b316c7c915db9b000a957fe23c0e716db1ccd5b864a7878  outputs/dataset3/extent_counts_3d.json
+# 3D trainer: declared before 3D training (2026-11-13T14:38:15Z UTC); its 1-epoch check (fold A, seed 1, not a protocol seed, no checkpoint) ran before this hash; no protocol run launched
+de11171f728ab4eaa29874150f7340217826caaa4d4798ca44b4da3e6fd455a5  scripts/dataset3d_train.py
+# 3D 1-epoch check outputs: recorded after the check; not a pre-registration
+a19ce76d2d98f98277e5fd29e44f5d2efd3c8526519f8df59b693111c94338f0  outputs/3d/check_foldA_seed1.log
+0b78c0a5732f14f2a65d857e3e1bb556ffe095f3d7570305f41f6fd76236e512  outputs/3d/check_foldA_seed1_history.csv

@@ -1,0 +1,244 @@
+{
+ "A": {
+  "donor": "122017",
+  "rows": [
+   {
+    "V": 40,
+    "side": "val_front",
+    "val": [
+     42,
+     81
+    ],
+    "region": [
+     117,
+     425
+    ],
+    "length": 309,
+    "64x48x64_nonoverlap": {
+     "positions": 180,
+     "tissue>=50%": 71
+    },
+    "64x48x64_half_overlap": {
+     "positions": 1210,
+     "tissue>=50%": 537
+    },
+    "64x32x64_nonoverlap": {
+     "positions": 270,
+     "tissue>=50%": 108
+    },
+    "64x32x64_half_overlap": {
+     "positions": 1980,
+     "tissue>=50%": 834
+    }
+   },
+   {
+    "V": 40,
+    "side": "val_back",
+    "val": [
+     386,
+     425
+    ],
+    "region": [
+     42,
+     350
+    ],
+    "length": 309,
+    "64x48x64_nonoverlap": {
+     "positions": 180,
+     "tissue>=50%": 69
+    },
+    "64x48x64_half_overlap": {
+     "positions": 1210,
+     "tissue>=50%": 530
+    },
+    "64x32x64_nonoverlap": {
+     "positions": 270,
+     "tissue>=50%": 106
+    },
+    "64x32x64_half_overlap": {
+     "positions": 1980,
+     "tissue>=50%": 847
+    }
+   },
+   {
+    "V": 48,
+    "side": "val_front",
+    "val": [
+     42,
+     89
+    ],
+    "region": [
+     125,
+     425
+    ],
+    "length": 301,
+    "64x48x64_nonoverlap": {
+     "positions": 180,
+     "tissue>=50%": 70
+    },
+    "64x48x64_half_overlap": {
+     "positions": 1210,
+     "tissue>=50%": 532
+    },
+    "64x32x64_nonoverlap": {
+     "positions": 270,
+     "tissue>=50%": 105
+    },
+    "64x32x64_half_overlap": {
+     "positions": 1870,
+     "tissue>=50%": 810
+    }
+   },
+   {
+    "V": 48,
+    "side": "val_back",
+    "val": [
+     378,
+     425
+    ],
+    "region": [
+     42,
+     342
+    ],
+    "length": 301,
+    "64x48x64_nonoverlap": {
+     "positions": 180,
+     "tissue>=50%": 69
+    },
+    "64x48x64_half_overlap": {
+     "positions": 1210,
+     "tissue>=50%": 530
+    },
+    "64x32x64_nonoverlap": {
+     "positions": 270,
+     "tissue>=50%": 106
+    },
+    "64x32x64_half_overlap": {
+     "positions": 1870,
+     "tissue>=50%": 811
+    }
+   }
+  ]
+ },
+ "B": {
+  "donor": "152017",
+  "rows": [
+   {
+    "V": 40,
+    "side": "val_front",
+    "val": [
+     55,
+     94
+    ],
+    "region": [
+     130,
+     413
+    ],
+    "length": 284,
+    "64x48x64_nonoverlap": {
+     "positions": 150,
+     "tissue>=50%": 65
+    },
+    "64x48x64_half_overlap": {
+     "positions": 1100,
+     "tissue>=50%": 497
+    },
+    "64x32x64_nonoverlap": {
+     "positions": 240,
+     "tissue>=50%": 102
+    },
+    "64x32x64_half_overlap": {
+     "positions": 1760,
+     "tissue>=50%": 768
+    }
+   },
+   {
+    "V": 40,
+    "side": "val_back",
+    "val": [
+     374,
+     413
+    ],
+    "region": [
+     55,
+     338
+    ],
+    "length": 284,
+    "64x48x64_nonoverlap": {
+     "positions": 150,
+     "tissue>=50%": 60
+    },
+    "64x48x64_half_overlap": {
+     "positions": 1100,
+     "tissue>=50%": 506
+    },
+    "64x32x64_nonoverlap": {
+     "positions": 240,
+     "tissue>=50%": 95
+    },
+    "64x32x64_half_overlap": {
+     "positions": 1760,
+     "tissue>=50%": 790
+    }
+   },
+   {
+    "V": 48,
+    "side": "val_front",
+    "val": [
+     55,
+     102
+    ],
+    "region": [
+     138,
+     413
+    ],
+    "length": 276,
+    "64x48x64_nonoverlap": {
+     "positions": 150,
+     "tissue>=50%": 64
+    },
+    "64x48x64_half_overlap": {
+     "positions": 1100,
+     "tissue>=50%": 489
+    },
+    "64x32x64_nonoverlap": {
+     "positions": 240,
+     "tissue>=50%": 101
+    },
+    "64x32x64_half_overlap": {
+     "positions": 1760,
+     "tissue>=50%": 762
+    }
+   },
+   {
+    "V": 48,
+    "side": "val_back",
+    "val": [
+     366,
+     413
+    ],
+    "region": [
+     55,
+     330
+    ],
+    "length": 276,
+    "64x48x64_nonoverlap": {
+     "positions": 150,
+     "tissue>=50%": 60
+    },
+    "64x48x64_half_overlap": {
+     "positions": 1100,
+     "tissue>=50%": 506
+    },
+    "64x32x64_nonoverlap": {
+     "positions": 240,
+     "tissue>=50%": 95
+    },
+    "64x32x64_half_overlap": {
+     "positions": 1760,
+     "tissue>=50%": 790
+    }
+   }
+  ]
+ }
+}

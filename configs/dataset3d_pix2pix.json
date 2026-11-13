@@ -1,0 +1,15 @@
+{
+  "name": "dataset3d_pix2pix",
+  "note": "Dataset #3 3D (Ahead brains, R2* to thionin). Declared before 3D training in PROTOCOL_DATASET3D.md; hyper-parameters follow configs/dataset3_pix2pix_1ch.json except the 3D items below.",
+  "protocol": "PROTOCOL_DATASET3D.md",
+  "split": "splits/dataset3d_split.json",
+  "patch": [64, 48, 64], "patch_axis_note": "voxel axes 0, 1, 2 of the raw MNI volumes; axis 1 is the coronal (split) axis",
+  "base": 16, "depth": 4, "ndf": 32, "n_layers_D": 3, "norm": "instance", "up": "resize",
+  "gan_mode": "vanilla", "lambda_L1": 100.0,
+  "lr": 0.0002, "beta1": 0.5, "beta2": 0.999, "batch_size": 1,
+  "epochs_const": 50, "epochs_decay": 50,
+  "patches_per_epoch": 500, "min_tissue_fraction": 0.5,
+  "val_stride_xz": 32,
+  "protocol_seeds": [20261121, 20261122, 20261123],
+  "folds": ["A", "B"]
+}

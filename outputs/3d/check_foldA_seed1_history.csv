@@ -1,0 +1,2 @@
+epoch,train_L1_patch,val_L1,val_SSIM,val_PSNR,val_L1_full,lr,train_seconds,val_seconds
+1,0.286161,0.131137,0.249567,15.7146,0.305719,2.000e-04,128.3,5.6
