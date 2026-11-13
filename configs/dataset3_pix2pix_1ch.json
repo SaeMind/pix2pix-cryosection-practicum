@@ -1,0 +1,14 @@
+{
+  "name": "dataset3_pix2pix_1ch",
+  "note": "Dataset #3 (Ahead brains, R2* to thionin). Hyper-parameters equal those of configs/nextbrain_fold5_he.json (read, not reused); the model is 1 input channel -> 1 output channel with a 2-channel discriminator input (condition + image), PROTOCOL_DATASET3_ADDENDUM1.md item 10.",
+  "protocol": "PROTOCOL_DATASET3.md + PROTOCOL_DATASET3_ADDENDUM1.md",
+  "split": "splits/dataset3_split.json",
+  "ngf": 32, "ndf": 32, "netG": "unet_256", "netD": "basic", "n_layers_D": 3, "norm": "batch", "use_dropout": true,
+  "input_nc": 1, "output_nc": 1, "d_input_nc": 2,
+  "gan_mode": "vanilla", "lambda_L1": 100.0,
+  "lr": 0.0002, "beta1": 0.5, "beta2": 0.999, "batch_size": 1,
+  "epochs_const": 50, "epochs_decay": 50,
+  "image_size": 256,
+  "protocol_seeds": [20261115, 20261116, 20261117],
+  "folds": ["A", "B"]
+}

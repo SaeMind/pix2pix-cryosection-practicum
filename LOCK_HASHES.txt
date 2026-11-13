@@ -90,3 +90,7 @@ f16e8e813a62eee6094f27abf7f568415f75bc1f94c7401a1c0687c15fb4fe2e  qc/dataset3_va
 af6fd5e1f6a9c007139b78e929634bdc613c569757a3fe1f4d693718d993fb8a  qc/dataset3_val_baselines_foldB.json
 c78c68ee18ff9cfc8fc70b7acaea4995ffaec5d90a227b1ed2ea93d293741766  qc/dataset3_val_baselines_foldB.md
 b590ea519d4a504074c1c1c90e0bad1485ff5228f4e35d5f526a3cf7738391a2  qc/dataset3_smoke_foldA.json
+# Dataset #3 training script, runner and config: declared before Dataset #3 scoring, hashed before the protocol runs (2026-11-13T04:47:34Z UTC); the 1-epoch check (fold A, seed 1, no checkpoint) ran before hashing
+05204df008fb1efb3ca1d4dc40a02a5a8cc0b28367795b5a96dd6e51157631c2  scripts/dataset3_train.py
+f373bf36c7423359d3f7f2367eb41885d4a7facf2340c8f021e6ce947ef9d02d  run_dataset3_runs.sh
+c226005d0cbcd21d0e63a537a681c303630ea62fc3b16e42244c5f1ea9f4c8cb  configs/dataset3_pix2pix_1ch.json
