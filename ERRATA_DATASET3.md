@@ -1,0 +1,6 @@
+# Errata for Dataset #3 (recorded 2026-11-13)
+
+Retrospective multi-dataset evaluation; descriptive only. This file corrects statements; it changes no number and no hashed file (`DEVIATIONS_DATASET3.md` is not edited).
+
+1. **Arm count.** `DEVIATIONS_DATASET3.md` item 3 states "all 28 arms"; the correct figure is **16 arms (8 per fold: 6 Pix2Pix checkpoints plus the lookup and mean-image baselines)**. Source: `diagnostics_fold{A,B}.json`, `DIAGNOSTICS.md` and the 16 `.STARTED` sentinels in `outputs/dataset3/diagnostics/`. The statement that the recomputed uncalibrated L1 equals the stored first-pass value (difference 0.0e+00) holds for these 16 arms.
+2. **Undefined per-slice Pearson r, omitted from the first diagnostics report.** The mean per-slice r is computed with `np.nanmean`, so slices whose r is undefined (prediction or target constant over the mask) are excluded from the mean. The lookup arm has undefined r on **1 of 359 slices in fold A** (mean r 0.353364 over 358 slices) and **3 of 384 slices in fold B** (mean r 0.164216 over 381 slices). All 14 other arms (mean image and the 12 Pix2Pix checkpoints) have 0 undefined slices. Source: `n_slices_without_r` and `per_slice_r` in `diagnostics_fold{A,B}.json`.

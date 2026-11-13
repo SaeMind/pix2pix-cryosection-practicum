@@ -193,3 +193,5 @@ a96f8b8c7d99b3126e00e825e8ffbd22b9502d8263c87a59c3f3ae37ea27ab64  outputs/datase
 f6b3ddcb66dfd9754b010c1f3a5d7435e5e31090f235af7dba53e6a211629475  outputs/3d/benchmark.json
 b5e0a0e0cfb5fdffb6e2739cf30712020a9c5ae86c8df365474c1d815c8607ac  outputs/3d/benchmark.log
 d9a97511c0612aa3a1c152f6971195ee0661897c0a2f7def17d16638f36f977d  outputs/dataset3/count3d_patches.json
+# Dataset #3 errata: recorded after scoring; not a pre-registration (2026-11-13T14:29:21Z UTC)
+ae5c078d264e3b85f6474ea33d8ec4c5f9b0cc157fbd1e5f4c5c5b306804c9b4  ERRATA_DATASET3.md
