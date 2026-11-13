@@ -1,0 +1,19 @@
+mni_122017/Ahead_brain_122017_thionin-mni2009b.nii.gz: 2 non-finite voxels treated as background
+2026-11-13T07:18:52Z fold A: test donor 152017, 359 slices scored; skipped empty R2* []; excluded empty thionin mask []
+2026-11-13T07:18:54Z fold A baselines scored: mean_train_target L1 0.3306, gray_level_LUT L1 0.3375
+2026-11-13T07:19:01Z fold A seed20261115_final scored: pix2pix L1 0.2644
+2026-11-13T07:19:08Z fold A seed20261115_best scored: pix2pix L1 0.2555
+2026-11-13T07:19:15Z fold A seed20261116_final scored: pix2pix L1 0.2647
+2026-11-13T07:19:22Z fold A seed20261116_best scored: pix2pix L1 0.2976
+2026-11-13T07:19:30Z fold A seed20261117_final scored: pix2pix L1 0.2635
+2026-11-13T07:19:37Z fold A seed20261117_best scored: pix2pix L1 0.2683
+mni_122017/Ahead_brain_122017_thionin-mni2009b.nii.gz: 2 non-finite voxels treated as background
+2026-11-13T07:19:40Z fold B: test donor 122017, 384 slices scored; skipped empty R2* []; excluded empty thionin mask []
+2026-11-13T07:19:41Z fold B baselines scored: mean_train_target L1 0.1879, gray_level_LUT L1 0.1635
+2026-11-13T07:19:49Z fold B seed20261115_final scored: pix2pix L1 0.1665
+2026-11-13T07:19:57Z fold B seed20261115_best scored: pix2pix L1 0.1595
+2026-11-13T07:20:04Z fold B seed20261116_final scored: pix2pix L1 0.1617
+2026-11-13T07:20:12Z fold B seed20261116_best scored: pix2pix L1 0.1572
+2026-11-13T07:20:20Z fold B seed20261117_final scored: pix2pix L1 0.1372
+2026-11-13T07:20:27Z fold B seed20261117_best scored: pix2pix L1 0.1534
+2026-11-13T07:20:27Z test scoring finished
