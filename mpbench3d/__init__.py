@@ -1,0 +1,1 @@
+"""3D (patch-based) Pix2Pix building blocks for the Ahead MNI-space volumes: models3d (U-Net generator, PatchGAN discriminator) and patch_sampler (train-block-only patch sampling). Declared before 3D training."""
