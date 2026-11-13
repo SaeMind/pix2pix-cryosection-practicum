@@ -1,0 +1,46 @@
+{
+ "purpose": "loader and pipeline smoke test only (not a protocol run, not a result)",
+ "fold": "A",
+ "device": "mps",
+ "n_train": 196,
+ "n_val": 48,
+ "config": "configs/nextbrain_fold5_he.json",
+ "seed": 1,
+ "epochs": [
+  {
+   "epoch": 1,
+   "train_seconds": 11.1,
+   "val_seconds": 0.7,
+   "train_L1_all_pixels": 0.22524372412233937,
+   "val_L1": 0.09928451012820005,
+   "val_SSIM": 0.2958106657800575,
+   "val_PSNR": 17.726440227533104,
+   "val_L1_full": 0.019893510868617643
+  },
+  {
+   "epoch": 2,
+   "train_seconds": 10.4,
+   "val_seconds": 0.6,
+   "train_L1_all_pixels": 0.0767679652389215,
+   "val_L1": 0.11313255022590359,
+   "val_SSIM": 0.23285954750220603,
+   "val_PSNR": 16.753464457392166,
+   "val_L1_full": 0.012718781348667108
+  },
+  {
+   "epoch": 3,
+   "train_seconds": 10.8,
+   "val_seconds": 0.7,
+   "train_L1_all_pixels": 0.06259359145651058,
+   "val_L1": 0.11252724518999457,
+   "val_SSIM": 0.221870324787839,
+   "val_PSNR": 16.990346589261257,
+   "val_L1_full": 0.011593536447132161
+  }
+ ],
+ "mean_train_seconds_per_epoch": 10.766666666666666,
+ "mean_val_seconds_per_epoch": 0.6666666666666666,
+ "test_split_opened": false,
+ "test_donor_thionin_loaded": false,
+ "checkpoint_saved": false
+}

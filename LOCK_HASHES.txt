@@ -74,3 +74,19 @@ a94655fbc3cb5c4a39053c2be110d9d5657713a0ca7a6a4857144a66401fb9da  splits/dataset
 536d8ac4cc35e42b7a1b5fbf8718cedec17a6e72882d33fdf9f07874b5de226e  scripts/dataset3_qc.py
 4ab0af81fc02271e930d88812d709f1e665976a82fce2736d96dfc3dda2066cb  scripts/dataset3_autocorr.py
 ce05c5e6059b5150f56b496cb92d4d7f784e2282dc0e4f2aca3a5b46173b53f8  scripts/dataset3_make_split.py
+# Dataset #3 protocol addendum 1 (loader and baseline choices): declared before Dataset #3 scoring, hashed before any Dataset #3 training (2026-11-13T04:15:31Z UTC)
+284e1c39b411097007e9f9875e159bd1a1dd82929a8ba98c1936c573bde943cd  PROTOCOL_DATASET3_ADDENDUM1.md
+# Dataset #3 loader, adapters, tests and scripts: declared before Dataset #3 scoring (2026-11-13T04:17:07Z UTC); the smoke test (fold A, seed 1, 3 epochs, no checkpoint) ran before these were hashed
+3ecbf2ce9d8010c1afb14676d767ea8dbffe95e3478d5f2f87702aab56e177c8  mpbench/dataset3_io.py
+346596bf64692b683ba583ad6b8fa317b7f3a4b16fcbc503f1479367ed951808  mpbench/adapters/dataset3.py
+ab4af23f474b007bb3bb6d92a839f226f4dc7f8619e0a48cab7cd37dc281bcd9  scripts/dataset3_common.py
+4411659cc3368d603349ea2a550099de8e7eb4c3af76c099ee92e5107a383a07  tests/test_dataset3.py
+1760325b9c0263b7f4c43c9991a711b00e762c6537f0e4461aa001d4eabfae90  scripts/dataset3_qc_loader.py
+a488929d67a93b47d338f829b871d5291a75beffd56be4854a53b7d7b33bce31  scripts/dataset3_baselines.py
+2b99780c5e5c1df11eda466baf6557e2c3750b7d13eb280e9acb246579ec5973  scripts/dataset3_smoke_train.py
+# Dataset #3 validation baselines and smoke-test timing: recorded before any Dataset #3 test scoring; validation only, not a pre-registration (2026-11-13T04:17:07Z UTC)
+056a93928105123eb2bf9065009e77ef0449568303f87a6ae4df76d2f4eccf14  qc/dataset3_val_baselines_foldA.json
+f16e8e813a62eee6094f27abf7f568415f75bc1f94c7401a1c0687c15fb4fe2e  qc/dataset3_val_baselines_foldA.md
+af6fd5e1f6a9c007139b78e929634bdc613c569757a3fe1f4d693718d993fb8a  qc/dataset3_val_baselines_foldB.json
+c78c68ee18ff9cfc8fc70b7acaea4995ffaec5d90a227b1ed2ea93d293741766  qc/dataset3_val_baselines_foldB.md
+b590ea519d4a504074c1c1c90e0bad1485ff5228f4e35d5f526a3cf7738391a2  qc/dataset3_smoke_foldA.json
