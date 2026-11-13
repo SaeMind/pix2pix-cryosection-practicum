@@ -38,17 +38,26 @@ Pairs that can be built now in blockface space: **none**. All three MRI contrast
 
 ## Summary
 
-| donor | Nissl verified | MRI contrasts verified | pairs buildable now |
-|---|---|---|---|
-| 15-2017 (75 y, female) | yes | R1, R2*, proton density | 3 |
-| 12-2017 (59 y, female) | yes | none | 0 |
+| donor | Nissl verified | MRI contrasts verified (blockface space, 0.15 x 0.15 x 0.2 mm) | pairs there | MNI 0.5 mm (thionin + R1, R2*, PD verified) | pairs there |
+|---|---|---|---|---|---|
+| 15-2017 (75 y, female) | yes | R1, R2*, proton density | 3 | yes | 3 |
+| 12-2017 (59 y, female) | yes | none | 0 | yes | 3 |
 
-With the files in hand only one donor has MRI-to-Nissl pairs, so a two-donor leave-one-donor-out check is **not** possible yet.
+In blockface space only one donor has MRI-to-Nissl pairs, so a two-donor leave-one-donor-out check is not possible there. In MNI space both donors have 3 pairs each (see the next section).
 
-## Possible routes for 12-2017 (not downloaded, not inspected: UNVERIFIED)
+## MNI-space route (fetched 2026-11-13 01:46 to 01:47 UTC, records 10.21942/uva.16834186 and 10.21942/uva.14260088)
 
-- The MNI-coregistration record 10.21942/uva.16834186 lists `thionin-mni2009b`, `MRI-quantitative-R1-mni2009b`, `MRI-quantitative-R2star-mni2009b` and `MRI-proton-density-mni2009b` (file ids 31132462, 31132474, 31132471, 31132477; 58 to 62 MB each). The record description says the data are coregistered to MNI 2009b space at 500 um. These files are under 600 MiB, so the truncation seen so far should not apply, but they have not been fetched. Grid, orientation and registration quality are UNVERIFIED. The 15-2017 counterparts (record 10.21942/uva.14260088) would give both donors on a common 500 um grid; this too is UNVERIFIED.
-- Waiting for Figshare or the authors to repair the three affected 12-2017 files (see `FIGSHARE_REPORT.md`; nothing has been sent).
+All 8 files (thionin, R1, R2*, proton density for each donor; 56 to 63 MB each) downloaded and matched Figshare's size and MD5; SHA-256 values are in `download.log` and `SHA256SUMS.txt`, files in `~/practicum_data/ahead/mni_122017/` and `mni_152017/`. Headers only were read:
+
+| donor | volumes | shape | spacing (mm) | orientation | dtype |
+|---|---|---|---|---|---|
+| 12-2017 | thionin, R1, R2*, proton density | 394 x 466 x 378 | 0.5 x 0.5 x 0.5 | RAS | float32 |
+| 15-2017 | thionin, R1, R2*, proton density | 394 x 466 x 378 | 0.5 x 0.5 x 0.5 | RAS | float32 |
+
+- Within each donor the 4 volumes share one affine (max difference 0.0). Across donors the shape and affine are identical (origin -98, -134, -72 mm), as expected for a common template space.
+- Pairs buildable now in MNI 2009b space at 0.5 mm: **3 per donor (thionin with R1, R2*, proton density), 6 in total**, so a two-donor leave-one-donor-out check is possible on this route.
+- Registration accuracy (microscopy to MRI, and each donor to the template) is **UNVERIFIED**. The MNI volumes are resampled versions (the record text says "coregistration of the data to MNI 2009 B space at 500 um"), so they are coarser than the 0.15 x 0.15 x 0.2 mm blockface-space volumes. Image content, orientation labels versus anatomy, and intensity ranges were not inspected.
+- Waiting for Figshare or the authors to repair the three affected 12-2017 blockface-space MRI files remains an option (see `FIGSHARE_REPORT.md`; nothing has been sent).
 
 ## Caveats
 
