@@ -208,3 +208,9 @@ Only 12 `.DS_Store` files inside `results/` are proposed for deletion (about 0.1
 ## 7. If you approve
 
 I would first re-run the equality checks (SHA-256 of zip members vs disk; `torch.equal` on each pair), list each target with `ls -l`, and only then delete one group at a time (zips, duplicate pairs, caches, then the facades epochs), re-listing after each. No command is provided here on purpose. Alternative to deletion for the 8.9 GB facades group: move it to an external disk.
+
+## Executed (footer added 2026-11-19; the text above is the frozen dry-run plan and is unchanged)
+
+The approved moves were carried out: **133 entries, 11.60 GB (11,601,197,853 bytes), moved (renamed, not deleted) into `_to_delete/`**, which is untracked and outside git. Each entry keeps its original relative path under `_to_delete/`, and `_to_delete/MANIFEST.tsv` lists original path, bytes, kind and reason for all 133. Nothing was deleted; disk space is therefore not yet freed. Before the move the equality checks were repeated: all 22 checkpoint files (11 G/D pairs) weight-equal to the copy kept, and every member of `results.zip` (1,184) and `datasets/D2_ablation.zip` (433) SHA-256-identical to the file on disk.
+
+Clarification of the two table rows (section 2 and section 3, `results.zip`): their text contains the unformatted placeholder `{ev['results.zip']['members']}` (a formatting slip in the generator). It means **1,184 members**. The row text itself is left as written.

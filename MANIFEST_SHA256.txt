@@ -111,3 +111,14 @@ MISSING  runs/fold*/ckpt*.pt
 171755048  outputs/nextbrain_fold5_he/ckpt_final_ep100.pt
 171755048  outputs/nextbrain_fold5_he/ckpt_latest.pt
 
+
+## outputs/closeout/diagnostics (UNTRACKED by design: its README.txt says do not commit; hashes and sizes only; added 2026-11-19; the three CSVs are read by outlier_report.py and paper/build_2d_sections.py, diagnose_lookup.py generated them)
+874638137a4695a36427522199a7f1c810fe50413bd3f41457272d489b058053  outputs/closeout/diagnostics/table2_W1_MRI_shift.csv
+0ed018ef5a35e3437b4d99536e4aaebd090ffd1210ed61c2f149592392b52899  outputs/closeout/diagnostics/table3_HE_Lab_shift.csv
+fbd545b723aa6096f882585e1fa9d59b7cbd2c5e3861b4b3bb235ee3d1f81a80  outputs/closeout/diagnostics/table4_lookup_in_vs_cross.csv
+8d752c330fcb5e3fe1a5e762dd2f3504017f6ec2ec172c839dbd96807a662a9b  outputs/closeout/diagnostics/diagnose_lookup.py
+## diagnostics sizes (bytes  path)
+633  outputs/closeout/diagnostics/table2_W1_MRI_shift.csv
+483  outputs/closeout/diagnostics/table3_HE_Lab_shift.csv
+870  outputs/closeout/diagnostics/table4_lookup_in_vs_cross.csv
+7476  outputs/closeout/diagnostics/diagnose_lookup.py
