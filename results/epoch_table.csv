@@ -1,0 +1,28 @@
+dataset,unit,run,item,epoch,val_L1_at_best,val_L1_at_epoch100,test_L1_whole,test_L1_lookup_whole,source
+NextBrain,fold 1 (P57-16),seed 1234,best-validation checkpoint (primary),53,0.128340,0.151960,0.149281,0.150117,outputs/nextbrain_fold1_he/history.csv + outputs/nextbrain_fold1_he/results.json
+NextBrain,fold 2 (P41-16),seed 1234,best-validation checkpoint (primary),3,0.144130,0.152440,0.123945,0.135151,outputs/nextbrain_fold2_he/history.csv + outputs/nextbrain_fold2_he/results.json
+NextBrain,fold 3 (P58-16),seed 1234,best-validation checkpoint (primary),3,0.137050,0.146350,0.138047,0.123652,outputs/nextbrain_fold3_he/history.csv + outputs/nextbrain_fold3_he/results.json
+NextBrain,fold 4 (P85-18),seed 1234,best-validation checkpoint (primary),4,0.125540,0.143080,0.159257,0.170147,outputs/nextbrain_fold4_he/history.csv + outputs/nextbrain_fold4_he/results.json
+NextBrain,fold 5 (EX9-19),seed 1234,best-validation checkpoint (primary),17,0.138620,0.141750,0.154056,0.208364,"outputs/nextbrain_fold5_he/history.csv + outputs/nextbrain_fold5_he/score_{best,final}.json"
+NextBrain,fold 5 (EX9-19),seed 1234,"final checkpoint, epoch 100 (secondary)",100,,0.141750,0.167287,0.208364,"outputs/nextbrain_fold5_he/history.csv + outputs/nextbrain_fold5_he/score_{best,final}.json"
+ds003590,2 held-out blocks (92 slices),seed 20261111,final checkpoint,100,0.126703,,0.095086,0.075534,qc/dataset2_test_scores/seed20261111_final.json (epoch/val L1 from the score file)
+ds003590,2 held-out blocks (92 slices),seed 20261111,best checkpoint,1,0.110923,,0.121059,0.075534,qc/dataset2_test_scores/seed20261111_best.json (epoch/val L1 from the score file)
+ds003590,2 held-out blocks (92 slices),seed 20261112,final checkpoint,100,0.120929,,0.094642,0.075534,qc/dataset2_test_scores/seed20261112_final.json (epoch/val L1 from the score file)
+ds003590,2 held-out blocks (92 slices),seed 20261112,best checkpoint,52,0.110397,,0.086757,0.075534,qc/dataset2_test_scores/seed20261112_best.json (epoch/val L1 from the score file)
+ds003590,2 held-out blocks (92 slices),seed 20261113,final checkpoint,100,0.126290,,0.095507,0.075534,qc/dataset2_test_scores/seed20261113_final.json (epoch/val L1 from the score file)
+ds003590,2 held-out blocks (92 slices),seed 20261113,best checkpoint,2,0.112573,,0.089201,0.075534,qc/dataset2_test_scores/seed20261113_best.json (epoch/val L1 from the score file)
+ds003590,2 held-out blocks (92 slices),seed 20261111 extension (exploratory),extension checkpoint epoch 200,200,,,0.089733,0.075534,qc/dataset2_test_scores_ext/seed20261111_ep200.json
+ds003590,2 held-out blocks (92 slices),seed 20261111 extension (exploratory),extension checkpoint epoch 500,500,,,0.096646,0.075534,qc/dataset2_test_scores_ext/seed20261111_ep500.json
+ds003590,2 held-out blocks (92 slices),seed 20261111 extension (exploratory),extension checkpoint epoch 1000,1000,,,0.093650,0.075534,qc/dataset2_test_scores_ext/seed20261111_ep1000.json
+Ahead,donor 152017 (trained on 122017),fold A seed 20261115,final checkpoint,100,0.099319,0.103562,0.264365,0.337503,outputs/dataset3/test_scores/foldA_seed20261115_final.json
+Ahead,donor 152017 (trained on 122017),fold A seed 20261116,final checkpoint,100,0.102580,0.105904,0.264701,0.337503,outputs/dataset3/test_scores/foldA_seed20261116_final.json
+Ahead,donor 152017 (trained on 122017),fold A seed 20261117,final checkpoint,100,0.089497,0.107510,0.263497,0.337503,outputs/dataset3/test_scores/foldA_seed20261117_final.json
+Ahead,donor 152017 (trained on 122017),fold A seed 20261115,best checkpoint,1,0.099319,0.103562,0.255521,0.337503,outputs/dataset3/test_scores/foldA_seed20261115_best.json
+Ahead,donor 152017 (trained on 122017),fold A seed 20261116,best checkpoint,2,0.102580,0.105904,0.297604,0.337503,outputs/dataset3/test_scores/foldA_seed20261116_best.json
+Ahead,donor 152017 (trained on 122017),fold A seed 20261117,best checkpoint,1,0.089497,0.107510,0.268257,0.337503,outputs/dataset3/test_scores/foldA_seed20261117_best.json
+Ahead,donor 122017 (trained on 152017),fold B seed 20261115,final checkpoint,100,0.110533,0.115268,0.166493,0.163516,outputs/dataset3/test_scores/foldB_seed20261115_final.json
+Ahead,donor 122017 (trained on 152017),fold B seed 20261116,final checkpoint,100,0.112677,0.116434,0.161737,0.163516,outputs/dataset3/test_scores/foldB_seed20261116_final.json
+Ahead,donor 122017 (trained on 152017),fold B seed 20261117,final checkpoint,100,0.113354,0.118528,0.137213,0.163516,outputs/dataset3/test_scores/foldB_seed20261117_final.json
+Ahead,donor 122017 (trained on 152017),fold B seed 20261115,best checkpoint,36,0.110533,0.115268,0.159450,0.163516,outputs/dataset3/test_scores/foldB_seed20261115_best.json
+Ahead,donor 122017 (trained on 152017),fold B seed 20261116,best checkpoint,44,0.112677,0.116434,0.157185,0.163516,outputs/dataset3/test_scores/foldB_seed20261116_best.json
+Ahead,donor 122017 (trained on 152017),fold B seed 20261117,best checkpoint,44,0.113354,0.118528,0.153366,0.163516,outputs/dataset3/test_scores/foldB_seed20261117_best.json
