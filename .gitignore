@@ -2,7 +2,6 @@
 debug*
 datasets/
 checkpoints/
-results/
 build/
 dist/
 *.png
@@ -67,7 +66,6 @@ logs/
 /mask_diagnosis/
 /slide_assets/
 /track2_output/
-/results/
 /runs/
 /out/mps_check/
 /out/prostate_inventory/
