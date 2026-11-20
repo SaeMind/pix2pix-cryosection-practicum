@@ -1,3 +1,5 @@
+> **Superseded by `outputs/closeout/average_row_protocol_basis.md`** (protocol basis: fold 4 excluding flagged records). This file keeps the earlier all-whole basis for reference; see `BASIS_NOTE.md`.
+
 # NextBrain: average row across 5 held-out donors (MRI to H&E)
 
 Retrospective multi-dataset evaluation. One held-out donor per fold, one seed; descriptive only, no significance claim, no clinical validation.
