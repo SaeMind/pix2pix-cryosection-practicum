@@ -269,7 +269,7 @@ location = docx: section / paragraph or table row and column; md: line number an
 | 6.4 Dataset #3 [DRAFT] / para 27 | +0.279 | PROTOCOL_DATASET3.md (voxel correlation -0.157 vs +0.279) | match (other file) |
 | 7 Discussion [PLANNED; hypotheses labeled] / para 31 | 1,000 | eval_table.csv line 55: ds003590 fold - / pooled (both test blocks) / Pix2Pix / extension ep1000 (exploratory) / seed 20261111 [epoch]; stored 1000 | match |
 | 8 Limitations [DRAFT] / para 37 | 0.52 | not reproduced: outputs/dataset3/dice_coronal_*.csv and qc_summary.json give no 0.52 (Dice median 0.955 / 0.936 per SPLIT_DATASET3.md; minimum within the usable range not 0.52) | NO SOURCE |
-| 9 Reproducibility and Integrity [DRAFT] / para 45 | 70167959 | git: tag nextbrain-2d-v1 -> commit 70167959 (checked with git for-each-ref) | match (outside the three files) |
+| 9 Reproducibility and Integrity [DRAFT] / para 45 | 0ed72219 | git: tag nextbrain-2d-v1 -> commit 0ed72219 (checked with git for-each-ref) | match (outside the three files) |
 
 ### B2. paper/2d_sections.md
 

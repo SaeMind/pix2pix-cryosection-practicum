@@ -1,6 +1,6 @@
 # number_audit_v2 (read-only)
 
-Audited 2026-11-19 against HEAD `705365d`. Nothing in the repo was changed except writing this file and `verify_tags.md`; the docx was not edited. Retrospective multi-dataset evaluation; descriptive only.
+Audited 2026-11-19 against HEAD `9c07bf9`. Nothing in the repo was changed except writing this file and `verify_tags.md`; the docx was not edited. Retrospective multi-dataset evaluation; descriptive only.
 
 ## 1. Result
 
@@ -138,7 +138,7 @@ The docx (4 Methods, para 3) says "normal initialization (gain 0.02)". Sources, 
 | n/a (git commit id; exists in repo) | 3 |
 | n/a (citation id) | 1 |
 
-Small integers are counts of folds, seeds, donors, layers and the like and were not value-matched in this run (the first audit checked them by reading). The three git commit ids that look like integers (6865544, 70167959) are existing commits (`git cat-file`).
+Small integers are counts of folds, seeds, donors, layers and the like and were not value-matched in this run (the first audit checked them by reading). The three git commit ids that look like integers (b91b445, 0ed72219) are existing commits (`git cat-file`).
 
 ## 10. Per-number table (audited numbers)
 

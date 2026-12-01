@@ -1,6 +1,6 @@
 # STATUS: NextBrain leave-one-donor-out audit
 
-Audited from the working tree on branch `nextbrain-fold3-oct30` (HEAD `bd93c4e`, uncommitted changes present), system clock 2026-11-01T04:53Z.
+Audited from the working tree on branch `nextbrain-fold3-oct30` (HEAD `d5e1f41`, uncommitted changes present), system clock 2026-11-01T04:53Z.
 Everything below was read from code, logs, JSON and git on disk. Nothing was retrained or re-scored for this audit. Items I could not check are marked UNVERIFIED.
 Retrospective multi-dataset evaluation; one held-out donor per fold, one seed, no significance claims, no clinical validation.
 
@@ -101,7 +101,7 @@ README state: `README.md` has 44 uncommitted added lines (NextBrain licensing, l
 
 Blockers for a public upload, most serious first:
 
-1. **NextBrain-derived images are committed and contradict the README.** `git ls-files outputs/figures_fold3` lists 18 PNGs (`tile_r*_c*.png`, `panels_fold3.png`, `perslice_L1_fold3.png`, `val_curve_fold3.png`) added in commit `bd93c4e`, which is also on `private-origin/nextbrain-fold3-oct30`. `scripts/make_figures_fold3.py` builds them from NextBrain images; I opened `tile_r1_c1.png` and it is an MRI slice. The README says no NextBrain images or derived images are tracked in git history, which is false for HEAD. NextBrain is CC BY-NC-ND 4.0 per the README (the field's scope is UNVERIFIED), and ND is a problem for derivatives. The tiles must be removed from history (not only the tree) before any public push. I did not view every tile, so whether all 18 contain data-derived pixels is UNVERIFIED (the val curve and per-slice L1 plots probably do not).
+1. **NextBrain-derived images are committed and contradict the README.** `git ls-files outputs/figures_fold3` lists 18 PNGs (`tile_r*_c*.png`, `panels_fold3.png`, `perslice_L1_fold3.png`, `val_curve_fold3.png`) added in commit `d5e1f41`, which is also on `private-origin/nextbrain-fold3-oct30`. `scripts/make_figures_fold3.py` builds them from NextBrain images; I opened `tile_r1_c1.png` and it is an MRI slice. The README says no NextBrain images or derived images are tracked in git history, which is false for HEAD. NextBrain is CC BY-NC-ND 4.0 per the README (the field's scope is UNVERIFIED), and ND is a problem for derivatives. The tiles must be removed from history (not only the tree) before any public push. I did not view every tile, so whether all 18 contain data-derived pixels is UNVERIFIED (the val curve and per-slice L1 plots probably do not).
 2. **License for the project code is undecided.** `LICENSE_PROJECT_TBD.md` says TBD, and the README says model weights are not to be released until the data-owner question is resolved. A public repo with no license grants no reuse rights.
 3. **Uncommitted and stale state.** The README edits, `LOCK_HASHES.txt`, fold 1 history/log, and queue files are uncommitted; the committed fold 1 history is a partial 44-epoch file; the queue state claims fold 5 is training.
 4. **Fold 5 is incomplete,** so there is no five-fold result to publish yet.

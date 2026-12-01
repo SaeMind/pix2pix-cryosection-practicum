@@ -1,6 +1,6 @@
 # verify_tags: file-checkable [VERIFY] tags
 
-Resolved 2026-11-19 at HEAD `705365d`, read-only (no repo file changed except this file and `number_audit_v2.md`; the NextBrain data under `~/Data/NextBrain` was only opened for reading). Retrospective multi-dataset evaluation; descriptive only. The docx has no `[VERIFY]` tags (it uses UNVERIFIED); the tags below are those of `paper/2d_sections.md`.
+Resolved 2026-11-19 at HEAD `9c07bf9`, read-only (no repo file changed except this file and `number_audit_v2.md`; the NextBrain data under `~/Data/NextBrain` was only opened for reading). Retrospective multi-dataset evaluation; descriptive only. The docx has no `[VERIFY]` tags (it uses UNVERIFIED); the tags below are those of `paper/2d_sections.md`.
 
 ## 0. Index of the tags in `paper/2d_sections.md`
 
@@ -21,7 +21,7 @@ Resolved 2026-11-19 at HEAD `705365d`, read-only (no repo file changed except th
 **Answer: no change found.** What was checked, for all 273 hash entries of the two `LOCK_HASHES.txt` files (180 in the root file, 93 in `out/r4m_audit/LOCK_HASHES.txt`, working-tree version including its 15 uncommitted appended lines):
 
 1. **Content:** the SHA-256 of every file on disk equals the locked hash: 273 of 273 match (no file missing).
-2. **Git history:** for the 219 tracked entries, every commit that touched the file was listed with its commit time (converted to UTC) and the blob at that commit was hashed. **0 files have a version with different content committed after the lock time or after the first commit that holds the locked content.** One file has an older, different version (`outputs/nextbrain_fold1_he/history.csv`: commit `bd93c4e` of 2026-10-30T13:50:15Z, i.e. mid-training, before its lock at 2026-10-30T19:22:10Z; the locked content first appears in `7016795` on 2026-11-06). That is a pre-lock change, not a post-lock one, and it is a training log, not a split or protocol.
+2. **Git history:** for the 219 tracked entries, every commit that touched the file was listed with its commit time (converted to UTC) and the blob at that commit was hashed. **0 files have a version with different content committed after the lock time or after the first commit that holds the locked content.** One file has an older, different version (`outputs/nextbrain_fold1_he/history.csv`: commit `d5e1f41` of 2026-10-30T13:50:15Z, i.e. mid-training, before its lock at 2026-10-30T19:22:10Z; the locked content first appears in `0ed7221` on 2026-11-06). That is a pre-lock change, not a post-lock one, and it is a training log, not a split or protocol.
 3. **Untracked entries:** 54 entries are not in git (including `splits/nextbrain_fold1.json` to `fold4.json`, which are git-ignored by `/splits/`); for them only the hash and the file mtime are available.
 4. **Timestamps:** commit times are normally *after* the lock time (the lock is written, then committed minutes later). That does not matter because the content is identical (hash). Of the 46 split, protocol, config, pre-registration and deviation entries below, 40 have an mtime at or before their lock time, 5 are undated in the lock file (the Oct 16 R4-M `METRIC_LOCK*.md` and `out/r4m/split.json`, whose lock lines carry no timestamp), and **1 has an mtime 1 second after its lock time**: `outputs/nextbrain_prereg_addendum3.md` (lock 2026-10-30T03:31:29Z, mtime 03:31:30Z, hash still equal to the locked hash, 6 h 26 min before the first NextBrain test result). A 1-second gap with an identical hash is consistent with the lock being written while the file was being saved; I cannot tell from the files whether it was rewritten with identical content.
 
@@ -31,52 +31,52 @@ Lock time = the timestamp in the comment of the block that holds the hash. "comm
 
 | file | lock file | lock time (UTC) | block kind | on disk = locked | commits | differing | first commit with locked content | mtime (UTC) | mtime <= lock |
 |---|---|---|---|---|---:|---:|---|---|---|
-| `PROTOCOL_FOLD5.md` | root | 2026-11-05T22:53:26Z | before | yes | 1 | 0 | eeaa5b9 2026-11-05T22:53:26Z | 2026-11-05T22:53:13Z | yes |
-| `splits/nextbrain_fold5.json` | root | 2026-11-05T22:53:26Z | before | yes | 1 | 0 | 2d18c43 2026-11-06T00:13:15Z | 2026-10-30T00:05:15Z | yes |
-| `configs/nextbrain_fold5_he.json` | root | 2026-11-05T22:53:26Z | before | yes | 1 | 0 | bd93c4e 2026-10-30T13:50:15Z | 2026-10-30T01:04:31Z | yes |
-| `splits/dataset2_split.json` | root | 2026-11-12T02:10:32Z | before | yes | 1 | 0 | 572e714 2026-11-12T02:10:41Z | 2026-11-12T02:10:13Z | yes |
-| `splits/dataset2_autocorr_mask.json` | root | 2026-11-12T02:10:32Z | before | yes | 1 | 0 | 572e714 2026-11-12T02:10:41Z | 2026-11-12T02:10:12Z | yes |
-| `SPLIT_DATASET2.md` | root | 2026-11-12T02:10:32Z | before | yes | 1 | 0 | 572e714 2026-11-12T02:10:41Z | 2026-11-12T02:10:32Z | yes |
-| `PROTOCOL_DATASET2.md` | root | 2026-11-12T02:32:24Z | before | yes | 1 | 0 | b0eaafd 2026-11-12T02:32:24Z | 2026-11-12T02:29:40Z | yes |
-| `PROTOCOL_DATASET2_ADDENDUM1.md` | root | 2026-11-12T02:52:58Z | before | yes | 1 | 0 | c1098e7 2026-11-12T02:55:09Z | 2026-11-12T02:52:58Z | yes |
-| `PROTOCOL_DATASET2_ADDENDUM2.md` | root | 2026-11-12T17:07:18Z | before | yes | 1 | 0 | 182c559 2026-11-12T17:09:05Z | 2026-11-12T17:07:13Z | yes |
-| `splits/dataset3_split.json` | root | 2026-11-13T02:01:46Z | before | yes | 1 | 0 | 670c5c9 2026-11-13T02:01:58Z | 2026-11-13T02:01:23Z | yes |
-| `SPLIT_DATASET3.md` | root | 2026-11-13T02:01:46Z | before | yes | 1 | 0 | 670c5c9 2026-11-13T02:01:58Z | 2026-11-13T02:01:40Z | yes |
-| `PROTOCOL_DATASET3.md` | root | 2026-11-13T02:01:46Z | before | yes | 1 | 0 | 670c5c9 2026-11-13T02:01:58Z | 2026-11-13T02:01:40Z | yes |
-| `PROTOCOL_DATASET3_ADDENDUM1.md` | root | 2026-11-13T04:15:31Z | before | yes | 1 | 0 | dfb4d57 2026-11-13T04:17:17Z | 2026-11-13T04:15:14Z | yes |
-| `configs/dataset3_pix2pix_1ch.json` | root | 2026-11-13T04:47:34Z | before | yes | 1 | 0 | d710569 2026-11-13T04:48:10Z | 2026-11-13T04:46:58Z | yes |
-| `PROTOCOL_DATASET3_ADDENDUM2_EXPLORATORY.md` | root | 2026-11-13T07:56:36Z | before | yes | 1 | 0 | 9a47946 2026-11-13T07:59:32Z | 2026-11-13T07:56:33Z | yes |
-| `DEVIATIONS_DATASET3.md` | root | 2026-11-13T07:59:25Z | after | yes | 1 | 0 | 9a47946 2026-11-13T07:59:32Z | 2026-11-13T07:59:25Z | yes |
-| `ERRATA_DATASET3.md` | root | 2026-11-13T14:29:21Z | after | yes | 1 | 0 | 5fbd27c 2026-11-13T14:29:29Z | 2026-11-13T14:29:21Z | yes |
-| `splits/dataset3d_split.json` | root | 2026-11-13T14:34:40Z | before | yes | 1 | 0 | 2a0a6a1 2026-11-13T14:38:28Z | 2026-11-13T14:33:48Z | yes |
-| `SPLIT_DATASET3D.md` | root | 2026-11-13T14:34:40Z | before | yes | 1 | 0 | 2a0a6a1 2026-11-13T14:38:28Z | 2026-11-13T14:34:17Z | yes |
-| `PROTOCOL_DATASET3D.md` | root | 2026-11-13T14:34:40Z | before | yes | 1 | 0 | 2a0a6a1 2026-11-13T14:38:28Z | 2026-11-13T14:34:40Z | yes |
-| `configs/dataset3d_pix2pix.json` | root | 2026-11-13T14:34:40Z | before | yes | 1 | 0 | 2a0a6a1 2026-11-13T14:38:28Z | 2026-11-13T14:34:17Z | yes |
-| `out/r4m_audit/METRIC_LOCK.md` | r4m_audit | no timestamp | undated | yes | 1 | 0 | 35cae65 2026-10-16T12:24:08Z | 2026-10-16T06:22:34Z | n/a |
-| `out/r4m_audit/METRIC_LOCK_ADDENDUM.md` | r4m_audit | no timestamp | undated | yes | 1 | 0 | 35cae65 2026-10-16T12:24:08Z | 2026-10-16T06:22:59Z | n/a |
-| `out/r4m_audit/METRIC_LOCK_ADDENDUM_2.md` | r4m_audit | no timestamp | undated | yes | 1 | 0 | 35cae65 2026-10-16T12:24:08Z | 2026-10-16T11:54:06Z | n/a |
-| `out/r4m_audit/METRIC_LOCK_ADDENDUM_3.md` | r4m_audit | no timestamp | undated | yes | 1 | 0 | 35cae65 2026-10-16T12:24:08Z | 2026-10-16T12:14:29Z | n/a |
-| `out/r4m/split.json` | r4m_audit | no timestamp | undated | yes | 1 | 0 | 35cae65 2026-10-16T12:24:08Z | 2026-10-16T05:39:55Z | n/a |
-| `out/r4m_audit/addendum4_pet_only.md` | r4m_audit | 2026-10-23T11:25:03Z | before | yes | 1 | 0 | 8ca6fdf 2026-10-23T11:25:03Z | 2026-10-23T11:24:57Z | yes |
-| `out/r4m_audit/addendum4a_clarification.md` | r4m_audit | 2026-10-23T11:40:55Z | before | yes | 1 | 0 | ea679ad 2026-10-23T11:40:56Z | 2026-10-23T11:40:55Z | yes |
-| `outputs/nextbrain_prereg.md` | r4m_audit | 2026-10-30T00:03:56Z | before | yes | 1 | 0 | bd93c4e 2026-10-30T13:50:15Z | 2026-10-30T00:03:48Z | yes |
-| `outputs/nextbrain_prereg_addendum1.md` | r4m_audit | 2026-10-30T00:05:30Z | before | yes | 1 | 0 | bd93c4e 2026-10-30T13:50:15Z | 2026-10-30T00:05:30Z | yes |
-| `outputs/nextbrain_train_prereg.md` | r4m_audit | 2026-10-30T00:14:58Z | before | yes | 1 | 0 | bd93c4e 2026-10-30T13:50:15Z | 2026-10-30T00:14:58Z | yes |
-| `outputs/nextbrain_train_prereg_addendum1.md` | r4m_audit | 2026-10-30T00:21:13Z | before | yes | 1 | 0 | bd93c4e 2026-10-30T13:50:15Z | 2026-10-30T00:21:13Z | yes |
-| `outputs/nextbrain_analysis_addendum2.md` | r4m_audit | 2026-10-30T00:33:43Z | before | yes | 1 | 0 | bd93c4e 2026-10-30T13:50:15Z | 2026-10-30T00:33:35Z | yes |
+| `PROTOCOL_FOLD5.md` | root | 2026-11-05T22:53:26Z | before | yes | 1 | 0 | 19ed9b8 2026-11-05T22:53:26Z | 2026-11-05T22:53:13Z | yes |
+| `splits/nextbrain_fold5.json` | root | 2026-11-05T22:53:26Z | before | yes | 1 | 0 | b193a0f 2026-11-06T00:13:15Z | 2026-10-30T00:05:15Z | yes |
+| `configs/nextbrain_fold5_he.json` | root | 2026-11-05T22:53:26Z | before | yes | 1 | 0 | d5e1f41 2026-10-30T13:50:15Z | 2026-10-30T01:04:31Z | yes |
+| `splits/dataset2_split.json` | root | 2026-11-12T02:10:32Z | before | yes | 1 | 0 | b5d44aa 2026-11-12T02:10:41Z | 2026-11-12T02:10:13Z | yes |
+| `splits/dataset2_autocorr_mask.json` | root | 2026-11-12T02:10:32Z | before | yes | 1 | 0 | b5d44aa 2026-11-12T02:10:41Z | 2026-11-12T02:10:12Z | yes |
+| `SPLIT_DATASET2.md` | root | 2026-11-12T02:10:32Z | before | yes | 1 | 0 | b5d44aa 2026-11-12T02:10:41Z | 2026-11-12T02:10:32Z | yes |
+| `PROTOCOL_DATASET2.md` | root | 2026-11-12T02:32:24Z | before | yes | 1 | 0 | 6431eb1 2026-11-12T02:32:24Z | 2026-11-12T02:29:40Z | yes |
+| `PROTOCOL_DATASET2_ADDENDUM1.md` | root | 2026-11-12T02:52:58Z | before | yes | 1 | 0 | 7921147 2026-11-12T02:55:09Z | 2026-11-12T02:52:58Z | yes |
+| `PROTOCOL_DATASET2_ADDENDUM2.md` | root | 2026-11-12T17:07:18Z | before | yes | 1 | 0 | 23e3799 2026-11-12T17:09:05Z | 2026-11-12T17:07:13Z | yes |
+| `splits/dataset3_split.json` | root | 2026-11-13T02:01:46Z | before | yes | 1 | 0 | 79470de 2026-11-13T02:01:58Z | 2026-11-13T02:01:23Z | yes |
+| `SPLIT_DATASET3.md` | root | 2026-11-13T02:01:46Z | before | yes | 1 | 0 | 79470de 2026-11-13T02:01:58Z | 2026-11-13T02:01:40Z | yes |
+| `PROTOCOL_DATASET3.md` | root | 2026-11-13T02:01:46Z | before | yes | 1 | 0 | 79470de 2026-11-13T02:01:58Z | 2026-11-13T02:01:40Z | yes |
+| `PROTOCOL_DATASET3_ADDENDUM1.md` | root | 2026-11-13T04:15:31Z | before | yes | 1 | 0 | eb78560 2026-11-13T04:17:17Z | 2026-11-13T04:15:14Z | yes |
+| `configs/dataset3_pix2pix_1ch.json` | root | 2026-11-13T04:47:34Z | before | yes | 1 | 0 | d637d16 2026-11-13T04:48:10Z | 2026-11-13T04:46:58Z | yes |
+| `PROTOCOL_DATASET3_ADDENDUM2_EXPLORATORY.md` | root | 2026-11-13T07:56:36Z | before | yes | 1 | 0 | 205473d 2026-11-13T07:59:32Z | 2026-11-13T07:56:33Z | yes |
+| `DEVIATIONS_DATASET3.md` | root | 2026-11-13T07:59:25Z | after | yes | 1 | 0 | 205473d 2026-11-13T07:59:32Z | 2026-11-13T07:59:25Z | yes |
+| `ERRATA_DATASET3.md` | root | 2026-11-13T14:29:21Z | after | yes | 1 | 0 | 38b0f13 2026-11-13T14:29:29Z | 2026-11-13T14:29:21Z | yes |
+| `splits/dataset3d_split.json` | root | 2026-11-13T14:34:40Z | before | yes | 1 | 0 | e5d92aa 2026-11-13T14:38:28Z | 2026-11-13T14:33:48Z | yes |
+| `SPLIT_DATASET3D.md` | root | 2026-11-13T14:34:40Z | before | yes | 1 | 0 | e5d92aa 2026-11-13T14:38:28Z | 2026-11-13T14:34:17Z | yes |
+| `PROTOCOL_DATASET3D.md` | root | 2026-11-13T14:34:40Z | before | yes | 1 | 0 | e5d92aa 2026-11-13T14:38:28Z | 2026-11-13T14:34:40Z | yes |
+| `configs/dataset3d_pix2pix.json` | root | 2026-11-13T14:34:40Z | before | yes | 1 | 0 | e5d92aa 2026-11-13T14:38:28Z | 2026-11-13T14:34:17Z | yes |
+| `out/r4m_audit/METRIC_LOCK.md` | r4m_audit | no timestamp | undated | yes | 1 | 0 | 01b83f4 2026-10-16T12:24:08Z | 2026-10-16T06:22:34Z | n/a |
+| `out/r4m_audit/METRIC_LOCK_ADDENDUM.md` | r4m_audit | no timestamp | undated | yes | 1 | 0 | 01b83f4 2026-10-16T12:24:08Z | 2026-10-16T06:22:59Z | n/a |
+| `out/r4m_audit/METRIC_LOCK_ADDENDUM_2.md` | r4m_audit | no timestamp | undated | yes | 1 | 0 | 01b83f4 2026-10-16T12:24:08Z | 2026-10-16T11:54:06Z | n/a |
+| `out/r4m_audit/METRIC_LOCK_ADDENDUM_3.md` | r4m_audit | no timestamp | undated | yes | 1 | 0 | 01b83f4 2026-10-16T12:24:08Z | 2026-10-16T12:14:29Z | n/a |
+| `out/r4m/split.json` | r4m_audit | no timestamp | undated | yes | 1 | 0 | 01b83f4 2026-10-16T12:24:08Z | 2026-10-16T05:39:55Z | n/a |
+| `out/r4m_audit/addendum4_pet_only.md` | r4m_audit | 2026-10-23T11:25:03Z | before | yes | 1 | 0 | e868499 2026-10-23T11:25:03Z | 2026-10-23T11:24:57Z | yes |
+| `out/r4m_audit/addendum4a_clarification.md` | r4m_audit | 2026-10-23T11:40:55Z | before | yes | 1 | 0 | 2ab9149 2026-10-23T11:40:56Z | 2026-10-23T11:40:55Z | yes |
+| `outputs/nextbrain_prereg.md` | r4m_audit | 2026-10-30T00:03:56Z | before | yes | 1 | 0 | d5e1f41 2026-10-30T13:50:15Z | 2026-10-30T00:03:48Z | yes |
+| `outputs/nextbrain_prereg_addendum1.md` | r4m_audit | 2026-10-30T00:05:30Z | before | yes | 1 | 0 | d5e1f41 2026-10-30T13:50:15Z | 2026-10-30T00:05:30Z | yes |
+| `outputs/nextbrain_train_prereg.md` | r4m_audit | 2026-10-30T00:14:58Z | before | yes | 1 | 0 | d5e1f41 2026-10-30T13:50:15Z | 2026-10-30T00:14:58Z | yes |
+| `outputs/nextbrain_train_prereg_addendum1.md` | r4m_audit | 2026-10-30T00:21:13Z | before | yes | 1 | 0 | d5e1f41 2026-10-30T13:50:15Z | 2026-10-30T00:21:13Z | yes |
+| `outputs/nextbrain_analysis_addendum2.md` | r4m_audit | 2026-10-30T00:33:43Z | before | yes | 1 | 0 | d5e1f41 2026-10-30T13:50:15Z | 2026-10-30T00:33:35Z | yes |
 | `splits/nextbrain_fold1.json` | r4m_audit | 2026-10-30T00:51:48Z | before | yes | untracked | n/a | - | 2026-10-30T00:05:15Z | yes |
 | `splits/nextbrain_fold2.json` | r4m_audit | 2026-10-30T00:51:48Z | before | yes | untracked | n/a | - | 2026-10-30T00:05:15Z | yes |
 | `splits/nextbrain_fold3.json` | r4m_audit | 2026-10-30T00:51:48Z | before | yes | untracked | n/a | - | 2026-10-30T00:05:15Z | yes |
 | `splits/nextbrain_fold4.json` | r4m_audit | 2026-10-30T00:51:48Z | before | yes | untracked | n/a | - | 2026-10-30T00:05:15Z | yes |
-| `splits/nextbrain_fold5.json` | r4m_audit | 2026-10-30T00:51:48Z | before | yes | 1 | 0 | 2d18c43 2026-11-06T00:13:15Z | 2026-10-30T00:05:15Z | yes |
-| `configs/nextbrain_fold3_he.json` | r4m_audit | 2026-10-30T00:51:48Z | before | yes | 1 | 0 | bd93c4e 2026-10-30T13:50:15Z | 2026-10-30T00:33:43Z | yes |
-| `outputs/nextbrain_eval_addendum3.md` | r4m_audit | 2026-10-30T00:52:02Z | before | yes | 1 | 0 | bd93c4e 2026-10-30T13:50:15Z | 2026-10-30T00:52:02Z | yes |
-| `configs/nextbrain_fold1_he.json` | r4m_audit | 2026-10-30T01:14:22Z | before | yes | 1 | 0 | bd93c4e 2026-10-30T13:50:15Z | 2026-10-30T01:04:31Z | yes |
-| `configs/nextbrain_fold2_he.json` | r4m_audit | 2026-10-30T01:14:22Z | before | yes | 1 | 0 | bd93c4e 2026-10-30T13:50:15Z | 2026-10-30T01:04:31Z | yes |
-| `configs/nextbrain_fold4_he.json` | r4m_audit | 2026-10-30T01:14:22Z | before | yes | 1 | 0 | bd93c4e 2026-10-30T13:50:15Z | 2026-10-30T01:04:31Z | yes |
-| `configs/nextbrain_fold5_he.json` | r4m_audit | 2026-10-30T01:14:22Z | before | yes | 1 | 0 | bd93c4e 2026-10-30T13:50:15Z | 2026-10-30T01:04:31Z | yes |
-| `outputs/nextbrain_prereg_addendum2.md` | r4m_audit | 2026-10-30T03:15:43Z | before | yes | 1 | 0 | bd93c4e 2026-10-30T13:50:15Z | 2026-10-30T03:15:35Z | yes |
-| `outputs/nextbrain_prereg_addendum3.md` | r4m_audit | 2026-10-30T03:31:29Z | before | yes | 1 | 0 | bd93c4e 2026-10-30T13:50:15Z | 2026-10-30T03:31:30Z | NO |
+| `splits/nextbrain_fold5.json` | r4m_audit | 2026-10-30T00:51:48Z | before | yes | 1 | 0 | b193a0f 2026-11-06T00:13:15Z | 2026-10-30T00:05:15Z | yes |
+| `configs/nextbrain_fold3_he.json` | r4m_audit | 2026-10-30T00:51:48Z | before | yes | 1 | 0 | d5e1f41 2026-10-30T13:50:15Z | 2026-10-30T00:33:43Z | yes |
+| `outputs/nextbrain_eval_addendum3.md` | r4m_audit | 2026-10-30T00:52:02Z | before | yes | 1 | 0 | d5e1f41 2026-10-30T13:50:15Z | 2026-10-30T00:52:02Z | yes |
+| `configs/nextbrain_fold1_he.json` | r4m_audit | 2026-10-30T01:14:22Z | before | yes | 1 | 0 | d5e1f41 2026-10-30T13:50:15Z | 2026-10-30T01:04:31Z | yes |
+| `configs/nextbrain_fold2_he.json` | r4m_audit | 2026-10-30T01:14:22Z | before | yes | 1 | 0 | d5e1f41 2026-10-30T13:50:15Z | 2026-10-30T01:04:31Z | yes |
+| `configs/nextbrain_fold4_he.json` | r4m_audit | 2026-10-30T01:14:22Z | before | yes | 1 | 0 | d5e1f41 2026-10-30T13:50:15Z | 2026-10-30T01:04:31Z | yes |
+| `configs/nextbrain_fold5_he.json` | r4m_audit | 2026-10-30T01:14:22Z | before | yes | 1 | 0 | d5e1f41 2026-10-30T13:50:15Z | 2026-10-30T01:04:31Z | yes |
+| `outputs/nextbrain_prereg_addendum2.md` | r4m_audit | 2026-10-30T03:15:43Z | before | yes | 1 | 0 | d5e1f41 2026-10-30T13:50:15Z | 2026-10-30T03:15:35Z | yes |
+| `outputs/nextbrain_prereg_addendum3.md` | r4m_audit | 2026-10-30T03:31:29Z | before | yes | 1 | 0 | d5e1f41 2026-10-30T13:50:15Z | 2026-10-30T03:31:30Z | NO |
 
 46 rows. "block kind" is my reading of the lock comment: *before* = declared/hashed before the stage it protects; *after* = recorded after scoring, explicitly "not a pre-registration".
 

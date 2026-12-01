@@ -1,0 +1,32 @@
+{
+ "name": "nb_fold3_he_1000ep",
+ "fold": 3,
+ "target": "HE",
+ "splits": "splits/nextbrain_fold3.json",
+ "all_splits_glob": "splits/nextbrain_fold{k}.json",
+ "metadata": "outputs/nextbrain_metadata/nextbrain_all_cases.csv",
+ "data_root": null,
+ "prereg": "outputs/nextbrain_train_prereg.md",
+ "exclude_blocks": [
+  "P85-18/28",
+  "EX9-19/48"
+ ],
+ "ngf": 32,
+ "ndf": 32,
+ "netG": "unet_256",
+ "netD": "basic",
+ "n_layers_D": 3,
+ "norm": "batch",
+ "use_dropout": true,
+ "gan_mode": "vanilla",
+ "lambda_L1": 100.0,
+ "lr": 0.0002,
+ "beta1": 0.5,
+ "beta2": 0.999,
+ "batch_size": 1,
+ "epochs_const": 500,
+ "epochs_decay": 500,
+ "seed": 1234,
+ "image_size": 256,
+ "_note": "Copy of configs/nextbrain_fold3_he.json. Only epochs_const/epochs_decay differ (50/50 -> 500/500, i.e. same constant:decay proportion); every other hyperparameter is unchanged. The original config is not modified."
+}

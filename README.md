@@ -51,9 +51,10 @@ No data are redistributed here. Obtain each dataset from its source and check it
 - NextBrain (UCL NextBrain-Case-1 to -5, histology and MRI of five human brain hemispheres): the NextBrain article is licensed CC BY-NC-ND 4.0.
   The data record states "Distributed under a Creative Commons CC BY-NC-ND 4.0 International License"
   (UNVERIFIED that this field belongs to the dataset record rather than the article). No LICENSE file was found in any of the five case repositories.
-- **Correction:** 18 NextBrain-derived PNGs under `outputs/figures_fold3/` ARE tracked (commit `bd93c4e`; checked with `git ls-files`), so this repository
-  must not be made public until they are removed from history. The figures written by `scripts/make_final_figures.py` contain dataset pixels and are
-  gitignored; do not publish them.
+- **History rewrite (2026-12-01):** 18 NextBrain-derived PNGs under `outputs/figures_fold3/` and the five `outputs/closeout/panels_windowed/fold{1..5}_panels_windowed.png`
+  were tracked in earlier commits (first in `d5e1f41`, formerly `bd93c4e`). They were removed from all local branches and tags with `git filter-repo`
+  (see `HISTORY_REWRITE.md` for the old-to-new commit map). The GitHub remote still has the old history until a force-push and a GitHub cache purge;
+  do not make it public before then. Figures written by `scripts/make_final_figures.py` contain dataset pixels and are gitignored; do not publish them.
 - Model weights trained on NextBrain are not to be released until the licence question is resolved with the data owners.
 - The NextBrain data live outside the repository (`~/Data/NextBrain`) and are passed to the scripts with `--root`.
 

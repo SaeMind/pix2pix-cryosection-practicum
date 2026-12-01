@@ -10,7 +10,7 @@ Nothing was changed except this file. No inference, no training. Retrospective m
   - fold 2 block, same wording, "2026-10-31T03:43:40Z", files `outputs/nextbrain_fold2_he/{results.md,results.json,history.csv,ckpt_best.pt}`.
   - fold 4 block, same wording, "2026-10-31T12:08:27Z", files `outputs/nextbrain_fold4_he/{results.md,results.json,history.csv,ckpt_best.pt}`.
   - The fold 3 block (line 100, also "AFTER the one-time test evaluation") is already in the committed part.
-- **History of the file:** 8 commits (35cae65 on 2026-10-16 through bd93c4e on 2026-10-30 08:50 -0500). `git log -p` over all of them shows no removed or changed line in any commit: the file has only ever grown by appending.
+- **History of the file:** 8 commits (01b83f4 on 2026-10-16 through d5e1f41 on 2026-10-30 08:50 -0500). `git log -p` over all of them shows no removed or changed line in any commit: the file has only ever grown by appending.
 - **Modification time:** 2026-10-31T07:08:27-0500 (ctime 07:08:30-0500), which is 12:08:27Z, the same instant as the fold 4 comment timestamp. So the last write was the fold 4 append and the file has not been touched since, including during this session.
 - **Status:** the 15 appended lines are uncommitted (`M` in `git status`). A read-only re-hash earlier today found all 93 entries in this file matching the files on disk.
 - **Reading:** this is consistent with the file being an append-only log, and it confirms that folds 1, 2, 4 (and 3) were hashed after their test evaluation.
@@ -63,9 +63,9 @@ Ignore rules in `.gitignore`: line 5 `results/`, line 115 `/outputs/`. (Line 70 
 
 | path read | exists | ignored by | tracked? |
 |---|---|---|---|
-| `results/eval_table.csv`, `results/epoch_table.csv` | yes | `.gitignore:5` `results/` | **tracked** (force-added in commit 1c1b12e, tag `2d-eval-v1`); the directory holds 1,200 files on disk, 4 tracked, the rest untracked |
+| `results/eval_table.csv`, `results/epoch_table.csv` | yes | `.gitignore:5` `results/` | **tracked** (force-added in commit 2d46930, tag `2d-eval-v1`); the directory holds 1,200 files on disk, 4 tracked, the rest untracked |
 | `paired_diff_tables/long_all.csv` | yes | not ignored | tracked (all 15 files) |
-| `outputs/nextbrain_fold3_he/{results.json,baseline_per_slice.json}` | yes | `.gitignore:115` `/outputs/` | **tracked** (force-added earlier, commit bd93c4e; 6 of 19 files tracked) |
+| `outputs/nextbrain_fold3_he/{results.json,baseline_per_slice.json}` | yes | `.gitignore:115` `/outputs/` | **tracked** (force-added earlier, commit d5e1f41; 6 of 19 files tracked) |
 | `outputs/nextbrain_fold5_he/score_best.json` | yes | `.gitignore:115` | **tracked** (2 of 20 files: `score_best.json`, `score_final.json`) |
 | `outputs/closeout/diagnostics/table{2,3,4}*.csv` | yes (7 files in the directory) | `.gitignore:115` | **untracked** (0 tracked; `README.txt` there says "Untracked; do not commit") |
 | `outputs/dataset3/diagnostics/diagnostics_fold{A,B}.json` | yes | `.gitignore:115` | **tracked** (all 23 files in the directory) |
