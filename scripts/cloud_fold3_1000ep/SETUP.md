@@ -23,7 +23,7 @@ rsync -a --files-from=files_needed.txt ~/Data/NextBrain/ <user>@<instance>:/work
 
 # 1. on the instance
 git clone https://github.com/SaeMind/pix2pix-cryosection-practicum.git && cd pix2pix-cryosection-practicum
-git checkout v1.0                       # or the commit you want; the repo is private, authenticate first
+git checkout nextbrain-fold3-oct30     # branch; v1.0 does not contain the cloud script or addendum, so never check it out on the cloud instance. The repo is private, authenticate first
 python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r scripts/cloud_fold3_1000ep/requirements.txt     # on a CUDA host use the torch build matching the driver, e.g. --index-url https://download.pytorch.org/whl/cu121
 tmux new -s fold3
@@ -32,7 +32,7 @@ python scripts/cloud_fold3_1000ep/train_fold3_1000ep.py --root /workspace/NextBr
 Resume after a preempted instance: re-run the same command; it continues from `ckpt_latest.pt`. Use a persistent volume, and consider `--ckpt_every 5` to cut checkpoint I/O (172 MB per write).
 
 ## Timing run (1 + 1 epochs), do this before the full launch
-Which code to check out: the branch `nextbrain-fold3-oct30` (or a commit on it that contains `config_timing_1ep.json`; the launch-lock commit `9b71b77` has the cloud script and `ADDENDUM_LAUNCH_LOCK.md` but not the timing config). **Never `v1.0`**: it lacks the cloud script and the addendum. This overrides the `git checkout v1.0` line in Steps above. Check that `sha256sum scripts/cloud_fold3_1000ep/config_fold3_1000ep.json` equals `d569084893b626c7cc3ad42df6260767351862174b0dc79550591b2ccac73b50` (`ADDENDUM_LAUNCH_LOCK.md`) before the full launch.
+Which code to check out: the branch `nextbrain-fold3-oct30` (or a commit on it that contains `config_timing_1ep.json`; the launch-lock commit `9b71b77` has the cloud script and `ADDENDUM_LAUNCH_LOCK.md` but not the timing config). **Never `v1.0`**: it lacks the cloud script and the addendum. Check that `sha256sum scripts/cloud_fold3_1000ep/config_fold3_1000ep.json` equals `d569084893b626c7cc3ad42df6260767351862174b0dc79550591b2ccac73b50` (`ADDENDUM_LAUNCH_LOCK.md`) before the full launch.
 
 `config_timing_1ep.json` is the locked config with only `epochs_const` = 1 and `epochs_decay` = 1 changed (2 epochs). Use a **separate** `--out_dir`: the script resumes from `ckpt_latest.pt`, so reusing the full-run directory would contaminate it. Delete the timing directory afterwards.
 ```bash
