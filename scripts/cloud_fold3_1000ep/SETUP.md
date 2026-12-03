@@ -31,6 +31,17 @@ python scripts/cloud_fold3_1000ep/train_fold3_1000ep.py --root /workspace/NextBr
 ```
 Resume after a preempted instance: re-run the same command; it continues from `ckpt_latest.pt`. Use a persistent volume, and consider `--ckpt_every 5` to cut checkpoint I/O (172 MB per write).
 
+## Timing run (1 + 1 epochs), do this before the full launch
+Which code to check out: the branch `nextbrain-fold3-oct30` (or a commit on it that contains `config_timing_1ep.json`; the launch-lock commit `9b71b77` has the cloud script and `ADDENDUM_LAUNCH_LOCK.md` but not the timing config). **Never `v1.0`**: it lacks the cloud script and the addendum. This overrides the `git checkout v1.0` line in Steps above. Check that `sha256sum scripts/cloud_fold3_1000ep/config_fold3_1000ep.json` equals `d569084893b626c7cc3ad42df6260767351862174b0dc79550591b2ccac73b50` (`ADDENDUM_LAUNCH_LOCK.md`) before the full launch.
+
+`config_timing_1ep.json` is the locked config with only `epochs_const` = 1 and `epochs_decay` = 1 changed (2 epochs). Use a **separate** `--out_dir`: the script resumes from `ckpt_latest.pt`, so reusing the full-run directory would contaminate it. Delete the timing directory afterwards.
+```bash
+python scripts/cloud_fold3_1000ep/train_fold3_1000ep.py --root /workspace/NextBrain --config scripts/cloud_fold3_1000ep/config_timing_1ep.json --out_dir /workspace/out_timing_1ep 2>&1 | tee /workspace/timing.log
+```
+Rule: seconds per epoch = mean of the `seconds` column of `/workspace/out_timing_1ep/history.csv` (2 rows; epoch 1 includes GPU warm-up, so this is slightly conservative; the one-off data preload before epoch 1 is not included).
+
+**Projected hours = (seconds per epoch x 1000) / 3600.** If projected hours exceed 100, stop: do not launch the 500 + 500 run; prepare a 250 + 250 addendum (deviation 13) instead. The 100 h limit is a budget rule set before any measurement. The local MPS figure (about 300 s/epoch) is not a prediction for a cloud GPU (UNVERIFIED).
+
 ## Outputs (in `--out_dir`)
 `history.csv` (epoch, lr, G, D, train_L1, val_L1, seconds, best; rewritten atomically every epoch), `ckpt_best.pt` (best validation L1), `ckpt_latest.pt` (resume state), `run_info.json` (device, torch version, split and networks.py SHA-256, config), `TRAINING_DONE`. Copy back at least `history.csv`, `ckpt_best.pt`, `run_info.json`, then record SHA-256 of the checkpoint.
 
